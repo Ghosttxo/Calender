@@ -1,5 +1,6 @@
 package com.calender.app;
 
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -20,6 +21,10 @@ public class MainActivity extends BridgeActivity {
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
     Window win = getWindow();
+    boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    int bg = night ? 0xFF141414 : 0xFFFBFAF8;
+    win.getDecorView().setBackgroundColor(bg);
+    getBridge().getWebView().setBackgroundColor(bg);
     WindowCompat.setDecorFitsSystemWindows(win, false);
     win.setStatusBarColor(Color.TRANSPARENT);
     win.setNavigationBarColor(Color.TRANSPARENT);
