@@ -20,6 +20,9 @@ jobs:
         run: |
           cp -r icons/* android/app/src/main/res/
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#171717</color></resources>\n' > android/app/src/main/res/values/ic_launcher_background.xml
+      - name: Notification permissions
+        run: |
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
       - run: ./gradlew assembleRelease
         working-directory: android
