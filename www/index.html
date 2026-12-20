@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Calender is a mobile calendar app in the style of an Android calendar. It shows year, month, week, day and agenda views with festivals and public holidays marked on their dates, and lets you add reminders with alerts. It looks like OriginOS or Google Calendar and has festival animations like snow and fireworks, dark and light themes and custom accent colours.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#fbfaf8;--fg:#111;--mut:#8a8a8a;--red:#e8392f;--pill:#fff;--sel:#fff;--line:#eee;--card1:#f6ebc4;--card2:#efe2b8;--cardt:#7a5c2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fbfaf8;--fg:#111;--mut:#8a8a8a;--red:#e8392f;--pill:#fff;--sel:#fff;--line:#eee;--card1:#f6ebc4;--card2:#efe2b8;--cardt:#7a5c2e;box-sizing:border-box;padding-top:var(--sat,env(safe-area-inset-top,0px));padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--fg:#f2f2f2;--mut:#9a9a9a;--pill:#242424;--sel:#2c2c2c;--line:#2a2a2a;--card1:#4a3d1f;--card2:#3a2f18;--cardt:#f0d9a0}}
 :root[data-theme="dark"]{--bg:#141414;--fg:#f2f2f2;--mut:#9a9a9a;--pill:#242424;--sel:#2c2c2c;--line:#2a2a2a;--card1:#4a3d1f;--card2:#3a2f18;--cardt:#f0d9a0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -46,18 +46,18 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .yr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
 .ym{padding:6px;border-radius:12px;cursor:pointer}.ym h4{margin:0 0 4px;font-size:14px}.ym.cur h4{color:var(--red)}
 .mg{display:grid;grid-template-columns:repeat(7,1fr);font-size:8px;text-align:center;gap:1px}.mg .t{background:var(--red);color:#fff;border-radius:50%}.mg .h{color:var(--red);font-weight:700}
-nav{position:absolute;left:14px;bottom:14px;display:flex;background:var(--pill);border-radius:30px;padding:6px;box-shadow:0 2px 14px rgba(0,0,0,.12);margin-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:absolute;left:14px;bottom:14px;display:flex;background:var(--pill);border-radius:30px;padding:6px;box-shadow:0 2px 14px rgba(0,0,0,.12);margin-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 nav button{border:0;background:none;color:var(--mut);width:84px;padding:8px 0;border-radius:24px;font-size:12px;cursor:pointer}nav button.on{background:var(--sel);color:var(--red);font-weight:700;box-shadow:0 1px 6px rgba(0,0,0,.1)}nav span{display:block;font-size:20px}
-#fab{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:68px;height:68px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:38px;box-shadow:0 6px 18px rgba(232,57,47,.45);cursor:pointer}
+#fab{position:absolute;right:16px;bottom:calc(18px + var(--sab,env(safe-area-inset-bottom,0px)));width:68px;height:68px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:38px;box-shadow:0 6px 18px rgba(232,57,47,.45);cursor:pointer}
 #sh{position:absolute;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;z-index:5}
 #sh.on{display:flex}
-#sh form,#sh .box{width:100%;background:var(--bg);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+#sh form,#sh .box{width:100%;background:var(--bg);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + var(--sab,env(safe-area-inset-bottom,0px)))}
 #sh h3{margin:0 0 14px}
 #sh label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
 #sh input,#sh select{width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font-size:16px}
 .row{display:flex;gap:10px}.row>div{flex:1}
 .bt{display:flex;gap:10px;margin-top:18px}.bt button{flex:1;padding:14px;border-radius:24px;border:0;font-size:16px;cursor:pointer;background:var(--pill);color:var(--fg)}.bt .ok{background:var(--red);color:#fff;font-weight:700}
-#toast{position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));background:#222;color:#fff;border-radius:20px;padding:14px 16px;display:none;z-index:9;align-items:center;gap:10px}
+#toast{position:absolute;left:12px;right:12px;top:calc(10px + var(--sat,env(safe-area-inset-top,0px)));background:#222;color:#fff;border-radius:20px;padding:14px 16px;display:none;z-index:9;align-items:center;gap:10px}
 #toast.on{display:flex}#toast div{flex:1}#toast small{opacity:.7;display:block}#toast button{background:var(--red);color:#fff;border:0;border-radius:16px;padding:8px 14px}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}}
 .an{animation:in .38s cubic-bezier(.2,.8,.2,1)}.it,.hc{animation:in .4s cubic-bezier(.2,.8,.2,1) backwards}.dh{animation:in .4s backwards}
@@ -79,7 +79,7 @@ nav button{width:74px}
 #seg{position:relative}#seg button,nav button{position:relative;z-index:1}#seg button.on,nav button.on{background:none;box-shadow:none}
 .gl{position:absolute;left:0;top:4px;bottom:4px;border-radius:20px;background:var(--sel);box-shadow:0 1px 8px rgba(0,0,0,.15);transition:transform .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1)}nav .gl{top:6px;bottom:6px;border-radius:24px}
 #sh{justify-content:flex-end;background:rgba(0,0,0,.32)}
-#sh form{width:calc(100% - 24px);margin:0 12px calc(96px + env(safe-area-inset-bottom,0px));border-radius:30px;max-height:calc(100% - 130px);overflow:auto;transform-origin:calc(100% - 38px) calc(100% + 44px);transform:scale(.08);opacity:0;transition:transform .5s cubic-bezier(.2,1.15,.3,1),opacity .25s}
+#sh form{width:calc(100% - 24px);margin:0 12px calc(96px + var(--sab,env(safe-area-inset-bottom,0px)));border-radius:30px;max-height:calc(100% - 130px);overflow:auto;transform-origin:calc(100% - 38px) calc(100% + 44px);transform:scale(.08);opacity:0;transition:transform .5s cubic-bezier(.2,1.15,.3,1),opacity .25s}
 #sh.on form{transform:none;opacity:1}#sh.on form>*{animation:in .4s .12s cubic-bezier(.2,.8,.2,1) backwards}
 #fab{z-index:6}#fab.x{transform:rotate(135deg)}
 </style>
@@ -105,7 +105,7 @@ const $=s=>document.querySelector(s);
 let S={theme:"system",acc:"#e8392f",ws:0,fx:1,lab:1};try{Object.assign(S,JSON.parse(localStorage.getItem("calender_s")||"{}"))}catch(e){}
 const sv=()=>{try{localStorage.setItem("calender_s",JSON.stringify(S))}catch(e){}};
 const WD=()=>S.ws?[...DN.slice(1),DN[0]]:DN;
-function apply(){const r=document.documentElement;if(S.theme=="system")r.removeAttribute("data-theme");else r.dataset.theme=S.theme;r.style.setProperty("--red",S.acc)}
+function apply(){const r=document.documentElement;if(S.theme=="system")r.removeAttribute("data-theme");else r.dataset.theme=S.theme;r.style.setProperty("--red",S.acc);bars()}
 // [month,day,name,isPublicHoliday] fixed dates
 const FIX=[[1,1,"New Year’s Day",1],[1,14,"Pongal",1],[1,26,"Republic Day",1],[2,14,"Valentine’s Day"],[3,8,"Women’s Day"],[4,14,"Tamil New Year",1],[4,22,"Earth Day"],[5,1,"Labour Day",1],[6,5,"Environment Day"],[8,15,"Independence Day",1],[9,5,"Teachers’ Day"],[10,2,"Gandhi Jayanti",1],[10,31,"Halloween"],[11,14,"Children’s Day"],[12,24,"Christmas Eve"],[12,25,"Christmas",1],[12,31,"New Year’s Eve"]];
 // movable festivals (dates are best-known/approximate for lunar events)
@@ -152,6 +152,9 @@ $("#main").onclick=e=>{if(tab==3)return setClick(e);const d=e.target.closest("[d
 const m=e.target.closest("[data-m]");if(m){cur=new Date(cur.getFullYear(),+m.dataset.m,1);sel=new Date(cur);view="month";render();return}
 const c=e.target.closest("[data-k]");if(c){const[y,mo,da]=c.dataset.k.split("-").map(Number);sel=new Date(y,mo-1,da);if(view=="month"){cur=new Date(y,mo-1,1)}render();fx(c.dataset.k)}};
 let sx=0;$("#main").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("#main").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&tab==1)shift(dx<0?1:-1)},{passive:true});
+// Android app: edge-to-edge insets and system bar icon colours
+function bars(){try{if(window.AppInsets){const[t,b]=AppInsets.insets().split(","),r=document.documentElement.style;r.setProperty("--sat",t+"px");r.setProperty("--sab",b+"px");AppInsets.dark(S.theme=="dark"||(S.theme=="system"&&matchMedia("(prefers-color-scheme: dark)").matches))}}catch(e){}}
+window.__ins=bars;try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",bars)}catch(e){}
 // native notifications (Android app)
 const LN=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?Capacitor.Plugins.LocalNotifications:null;
 if(LN)try{LN.createChannel({id:"rem",name:"Reminders",importance:5,vibration:true,visibility:1})}catch(e){}
@@ -205,7 +208,7 @@ function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(
 function toast(t,s){$("#toast").firstElementChild.innerHTML=`<b>⏰ ${esc(t)}</b><small>${s}</small>`;$("#toast").classList.add("on")}
 $("#tx").onclick=()=>$("#toast").classList.remove("on");
 function check(){const n=new Date(),k=K(n),t=p2(n.getHours())+":"+p2(n.getMinutes());let ch=0;R.forEach(r=>{if(occ(r,k)&&r.time<=t&&r.fired!==k){r.fired=k;ch=1;toast(r.title,tm12(r.time));beep();try{if(navigator.vibrate)navigator.vibrate([200,100,200]);if("Notification" in window&&Notification.permission=="granted")new Notification("Calender",{body:r.title+" · "+tm12(r.time)})}catch(e){}}});if(ch){save();render()}}
-setInterval(check,15000);check();apply();sched();
+setInterval(check,15000);check();apply();sched();setTimeout(bars,300);setTimeout(bars,1200);
 render();
 </script>
 </body>

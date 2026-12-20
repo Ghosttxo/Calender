@@ -1,0 +1,56 @@
+package com.calender.app;
+
+import android.graphics.Color;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Window;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+  private int top = 0, bottom = 0;
+
+  @Override
+  public void onCreate(Bundle saved) {
+    super.onCreate(saved);
+    Window win = getWindow();
+    WindowCompat.setDecorFitsSystemWindows(win, false);
+    win.setStatusBarColor(Color.TRANSPARENT);
+    win.setNavigationBarColor(Color.TRANSPARENT);
+    if (Build.VERSION.SDK_INT >= 28) {
+      WindowManager.LayoutParams a = win.getAttributes();
+      a.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+      win.setAttributes(a);
+    }
+    final float d = getResources().getDisplayMetrics().density;
+    getBridge().getWebView().addJavascriptInterface(new Object() {
+      @JavascriptInterface
+      public String insets() { return (top / d) + "," + (bottom / d); }
+
+      @JavascriptInterface
+      public void dark(final boolean dk) {
+        runOnUiThread(new Runnable() {
+          public void run() {
+            WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            c.setAppearanceLightStatusBars(!dk);
+            c.setAppearanceLightNavigationBars(!dk);
+          }
+        });
+      }
+    }, "AppInsets");
+    ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, wi) -> {
+      Insets s = wi.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+      Insets ime = wi.getInsets(WindowInsetsCompat.Type.ime());
+      top = s.top;
+      bottom = Math.max(s.bottom, ime.bottom);
+      getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript("window.__ins&&window.__ins()", null));
+      return wi;
+    });
+  }
+}
