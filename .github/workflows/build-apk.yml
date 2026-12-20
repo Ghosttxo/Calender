@@ -23,6 +23,8 @@ jobs:
       - name: Notification permissions
         run: |
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+      - name: Fullscreen
+        run: cp MainActivity.java android/app/src/main/java/com/calender/app/MainActivity.java
       - run: npx cap sync android
       - run: ./gradlew assembleRelease
         working-directory: android
