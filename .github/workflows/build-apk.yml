@@ -23,6 +23,16 @@ jobs:
       - name: Notification permissions
         run: |
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+      - name: Splash colours
+        run: |
+          R=android/app/src/main/res
+          find $R -name 'splash*.png' -delete
+          mkdir -p $R/drawable $R/drawable-night $R/values-night
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#fbfaf8"/></shape>\n' > $R/drawable/splash.xml
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#141414"/></shape>\n' > $R/drawable-night/splash.xml
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="splash_bg">#fbfaf8</color></resources>\n' > $R/values/splash_bg.xml
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="splash_bg">#141414</color></resources>\n' > $R/values-night/splash_bg.xml
+          sed -i 's#<item name="android:background">@drawable/splash</item>#<item name="android:background">@drawable/splash</item><item name="windowSplashScreenBackground">@color/splash_bg</item>#' $R/values/styles.xml
       - name: Fullscreen
         run: cp MainActivity.java android/app/src/main/java/com/calender/app/MainActivity.java
       - run: npx cap sync android
