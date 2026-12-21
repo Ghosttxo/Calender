@@ -1,6 +1,24 @@
-Calender APK builder
-1. Create a free GitHub account and a new empty repository.
-2. Upload ALL files from this folder (keep .github, www and icons folders, and calender.jks).
-3. Open the repository's Actions tab -> "Build APK" -> wait about 5 minutes for the green tick.
-4. Open that run, download the "Calender" artifact (a zip), unzip it to get Calender.apk and copy it to your Android phone.
-5. Open it and allow "install unknown apps" when asked.
+Calender APK builder (updated)
+
+Features added in this version:
+- Easter and Good Friday are calculated for any year. Fixed-date holidays continue beyond 2027.
+- Approximate India festival dates are included through 2030. Lunar dates can vary by region and moon sighting.
+- Tap a reminder card to edit its title, date, time, or repeat setting.
+- Android reminder notifications include Snooze 10 min and Done actions.
+- One-time alarms request allowWhileIdle; Capacitor Local Notifications includes Android boot-restore support. Exact-alarm permission and device battery settings still affect delivery.
+
+Build:
+1. Keep this repository private because it contains your Android signing keystore.
+2. Upload the project files to your GitHub repository.
+3. Open Actions -> Build APK -> Run workflow (or push a commit).
+4. Download the Calender artifact, unzip it, and install Calender.apk.
+
+Phone test checklist:
+1. Install the new APK and allow notifications.
+2. Create a one-time reminder for about 2 minutes from now.
+3. Lock the screen and wait for it to fire.
+4. Repeat after a phone restart.
+5. Test Snooze 10 min and Done from the notification shade.
+6. For best reliability, allow exact alarms if Android asks and exempt Calender from aggressive battery restrictions if your phone offers that setting.
+
+Note: Battery-saver behavior differs by Android manufacturer. The app cannot guarantee exact delivery when the OS or manufacturer blocks alarms. Repeating alarms can be deferred by Android Doze.

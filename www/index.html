@@ -93,11 +93,11 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-beha
 <div id="main"></div>
 <nav><i class="gl"></i><button id="n1" class="on"><span>📅</span>Calendar</button><button id="n2"><span>✔</span>Reminders</button><button id="n3"><span>⚙</span>Settings</button></nav><canvas id="fx"></canvas>
 <button id="fab" aria-label="Add reminder">+</button>
-<div id="sh"><form id="f"><h3>New reminder</h3>
+<div id="sh"><form id="f"><h3 id="sheetTitle">New reminder</h3>
 <label>Title</label><input id="ft" required maxlength="80" placeholder="e.g. Call mom">
 <div class="row"><div><label>Date</label><input id="fd" type="date" required></div><div><label>Time</label><input id="fm" type="time" required></div></div>
 <label>Repeat</label><select id="fr"><option value="n">Does not repeat</option><option value="d">Every day</option><option value="w">Every week</option><option value="y">Every year</option></select>
-<div class="bt"><button type="button" id="fc">Cancel</button><button class="ok">Save</button></div></form></div>
+<div class="bt"><button type="button" id="fc">Cancel</button><button class="ok" id="saveReminder">Save</button></div></form></div>
 </div>
 <script>
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -110,10 +110,16 @@ function apply(){const r=document.documentElement;if(S.theme=="system")r.removeA
 // [month,day,name,isPublicHoliday] fixed dates
 const FIX=[[1,1,"New Year’s Day",1],[1,14,"Pongal",1],[1,26,"Republic Day",1],[2,14,"Valentine’s Day"],[3,8,"Women’s Day"],[4,14,"Tamil New Year",1],[4,22,"Earth Day"],[5,1,"Labour Day",1],[6,5,"Environment Day"],[8,15,"Independence Day",1],[9,5,"Teachers’ Day"],[10,2,"Gandhi Jayanti",1],[10,31,"Halloween"],[11,14,"Children’s Day"],[12,24,"Christmas Eve"],[12,25,"Christmas",1],[12,31,"New Year’s Eve"]];
 // movable festivals (dates are best-known/approximate for lunar events)
-const MOV={2026:[["02-15","Maha Shivaratri",1],["03-04","Holi"],["03-19","Ugadi",1],["03-21","Eid al-Fitr",1],["03-26","Ram Navami",1],["03-31","Mahavir Jayanti",1],["04-03","Good Friday",1],["04-05","Easter"],["05-01","Buddha Purnima"],["05-10","Mother’s Day"],["05-27","Eid al-Adha",1],["06-21","Father’s Day"],["06-26","Muharram",1],["08-26","Onam"],["08-26","Milad-un-Nabi",1],["08-28","Raksha Bandhan"],["09-04","Janmashtami",1],["09-14","Ganesh Chaturthi",1],["10-11","Navratri begins"],["10-19","Ayudha Pooja",1],["10-20","Dussehra",1],["11-08","Diwali",1],["11-24","Guru Nanak Jayanti",1]],
-2027:[["03-06","Maha Shivaratri",1],["03-10","Eid al-Fitr",1],["03-22","Holi"],["03-26","Good Friday",1],["03-28","Easter"],["04-07","Ugadi",1],["04-15","Ram Navami",1],["05-09","Mother’s Day"],["05-17","Eid al-Adha",1],["06-20","Father’s Day"],["08-17","Raksha Bandhan"],["08-25","Janmashtami",1],["09-04","Ganesh Chaturthi",1],["09-15","Onam"],["10-08","Navratri begins"],["10-19","Dussehra",1],["10-29","Diwali",1],["11-15","Guru Nanak Jayanti",1]]};
+const MOV={
+2026:[["02-15","Maha Shivaratri",1],["03-04","Holi"],["03-19","Ugadi",1],["03-21","Eid al-Fitr",1],["03-26","Ram Navami",1],["03-31","Mahavir Jayanti",1],["04-03","Good Friday",1],["04-05","Easter"],["05-01","Buddha Purnima"],["05-10","Mother’s Day"],["05-27","Eid al-Adha",1],["06-21","Father’s Day"],["06-26","Muharram",1],["08-26","Onam"],["08-26","Milad-un-Nabi",1],["08-28","Raksha Bandhan"],["09-04","Janmashtami",1],["09-14","Ganesh Chaturthi",1],["10-11","Navratri begins"],["10-19","Ayudha Pooja",1],["10-20","Dussehra",1],["11-08","Diwali",1],["11-24","Guru Nanak Jayanti",1]],
+2027:[["03-06","Maha Shivaratri",1],["03-10","Eid al-Fitr",1],["03-22","Holi"],["03-26","Good Friday",1],["03-28","Easter"],["04-07","Ugadi",1],["04-15","Ram Navami",1],["05-09","Mother’s Day"],["05-17","Eid al-Adha",1],["06-20","Father’s Day"],["08-17","Raksha Bandhan"],["08-25","Janmashtami",1],["09-04","Ganesh Chaturthi",1],["09-15","Onam"],["10-08","Navratri begins"],["10-19","Dussehra",1],["10-29","Diwali",1],["11-15","Guru Nanak Jayanti",1]],
+2028:[["02-23","Maha Shivaratri",1],["02-27","Eid al-Fitr (expected)",1],["03-11","Holi"],["03-27","Ugadi",1],["04-03","Ram Navami",1],["04-07","Mahavir Jayanti",1],["04-14","Good Friday",1],["05-06","Eid al-Adha (expected)",1],["05-08","Buddha Purnima"],["06-03","Muharram (expected)",1],["08-03","Milad-un-Nabi (expected)",1],["08-05","Raksha Bandhan"],["08-13","Janmashtami",1],["08-23","Ganesh Chaturthi",1],["09-01","Onam"],["09-19","Navratri begins"],["09-27","Dussehra",1],["10-17","Diwali",1],["11-02","Guru Nanak Jayanti",1]],
+2029:[["02-15","Eid al-Fitr (expected)",1],["03-01","Holi"],["03-16","Ugadi",1],["03-30","Good Friday",1],["04-25","Eid al-Adha (expected)",1],["08-24","Raksha Bandhan"],["09-01","Janmashtami",1],["10-08","Navratri begins"],["10-16","Dussehra",1],["11-05","Diwali",1]],
+2030:[["02-05","Eid al-Fitr (expected)",1],["03-20","Holi"],["03-30","Ugadi",1],["04-14","Eid al-Adha (expected)",1],["04-19","Good Friday",1],["08-13","Raksha Bandhan"],["08-21","Janmashtami",1],["09-28","Navratri begins"],["10-06","Dussehra",1],["10-26","Diwali",1]]};
+function easterDate(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),j=c%4,l=(32+2*e+2*i-h-j)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,month-1,day)}
+function nthWeekday(y,month,weekday,n){const d=new Date(y,month-1,1);return 1+(weekday-d.getDay()+7)%7+(n-1)*7}
 const HC={};
-function hol(k){const y=+k.slice(0,4);if(!HC[y]){HC[y]={};const a=(key,n,o)=>(HC[y][key]=HC[y][key]||[]).push({n,o:!!o});FIX.forEach(f=>a(y+"-"+p2(f[0])+"-"+p2(f[1]),f[2],f[3]));(MOV[y]||[]).forEach(m=>a(y+"-"+m[0],m[1],m[2]))}return HC[y][k]||[]}
+function hol(k){const y=+k.slice(0,4);if(!HC[y]){HC[y]={};const a=(key,n,o)=>{const list=HC[y][key]=HC[y][key]||[];if(!list.some(x=>x.n===n))list.push({n,o:!!o})};FIX.forEach(f=>a(y+"-"+p2(f[0])+"-"+p2(f[1]),f[2],f[3]));(MOV[y]||[]).forEach(m=>a(y+"-"+m[0],m[1],m[2]));const easter=easterDate(y),goodFriday=new Date(easter);goodFriday.setDate(easter.getDate()-2);a(K(goodFriday),"Good Friday",true);a(K(easter),"Easter",false);a(y+"-"+p2(5)+"-"+p2(nthWeekday(y,5,0,2)),"Mother’s Day",false);a(y+"-"+p2(6)+"-"+p2(nthWeekday(y,6,0,3)),"Father’s Day",false)}return HC[y][k]||[]}
 let R=[];try{R=JSON.parse(localStorage.getItem("calender_r")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("calender_r",JSON.stringify(R))}catch(e){}sched()};
 const day0=k=>Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))/864e5;
@@ -124,7 +130,7 @@ const TK=()=>K(new Date());
 const VIEWS=[["year","Year"],["month","Month"],["week","Week"],["day","Day"],["agenda","Agenda"]];
 const tm12=t=>{let[h,m]=t.split(":").map(Number);return(h%12||12)+":"+p2(m)+(h<12?" AM":" PM")};
 function itemHTML(k){let h="";hol(k).forEach(x=>h+=`<div class="it hol"><div class="nm">${x.n}<small>${x.o?"Public holiday":"Festival / observance"}</small></div></div>`);
-rems(k).forEach(r=>h+=`<div class="it"><div class="tm">${tm12(r.time)}</div><div class="nm">${esc(r.title)}<small>${{n:"One time",d:"Daily",w:"Weekly",y:"Yearly"}[r.rep]}</small></div><button data-del="${r.id}" aria-label="Delete">✕</button></div>`);return h}
+rems(k).forEach(r=>h+=`<div class="it" data-edit="${r.id}"><div class="tm">${tm12(r.time)}</div><div class="nm">${esc(r.title)}<small>${{n:"One time",d:"Daily",w:"Weekly",y:"Yearly"}[r.rep]} · Tap to edit</small></div><button data-del="${r.id}" aria-label="Delete">✕</button></div>`);return h}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function glide(el){const g=el.querySelector(".gl"),b=el.querySelector("button.on");if(!g||!b||!b.offsetWidth)return;if(!g.dataset.i){g.style.transition="none";g.dataset.i=1;setTimeout(()=>g.style.transition="",60)}g.style.width=b.offsetWidth+"px";g.style.transform=`translateX(${b.offsetLeft}px)`}
 addEventListener("resize",()=>{glide($("#seg"));glide($("nav"))});
@@ -138,7 +144,7 @@ function year(){const y=cur.getFullYear();let h='<div class="yr">';for(let m=0;m
 function list(start,n){let h="";for(let i=0;i<n;i++){const d=new Date(start);d.setDate(d.getDate()+i);const k=K(d);const it=itemHTML(k);if(it||view=="week")h+=`<div class="dh ${k==TK()?"t":""}" data-k="${k}">${DF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}${k==TK()?" · Today":""}</div>`+(it||'<div class="empty" style="padding:6px">—</div>')}return h||'<div class="empty">Nothing coming up</div>'}
 let SIG="";function render(){head();const m=$("#main");const g=tab+view+cur.getFullYear()+cur.getMonth()+(view=="day"||view=="week"||tab==2?K(sel):"");if(g!=SIG){SIG=g;m.classList.remove("an");void m.offsetWidth;m.classList.add("an")}
 if(tab==3){settings();return}
-if(tab==2){let rs=[...R].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));m.innerHTML=rs.length?rs.map(r=>`<div class="it"><div class="tm">${tm12(r.time)}</div><div class="nm">${esc(r.title)}<small>${r.date} · ${{n:"One time",d:"Daily",w:"Weekly",y:"Yearly"}[r.rep]}</small></div><button data-del="${r.id}" aria-label="Delete">✕</button></div>`).join(""):'<div class="empty">No reminders yet.<br>Tap + to add one.</div>';$("#title").innerHTML="Remind<span>ers</span>";return}
+if(tab==2){let rs=[...R].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));m.innerHTML=rs.length?rs.map(r=>`<div class="it" data-edit="${r.id}"><div class="tm">${tm12(r.time)}</div><div class="nm">${esc(r.title)}<small>${r.date} · ${{n:"One time",d:"Daily",w:"Weekly",y:"Yearly"}[r.rep]} · Tap to edit</small></div><button data-del="${r.id}" aria-label="Delete">✕</button></div>`).join(""):'<div class="empty">No reminders yet.<br>Tap + to add one.</div>';$("#title").innerHTML="Remind<span>ers</span>";return}
 if(view=="month")m.innerHTML=month();else if(view=="year")m.innerHTML=year();
 else if(view=="week"){const s=new Date(sel);s.setDate(s.getDate()-(s.getDay()-S.ws+7)%7);m.innerHTML=list(s,7)}
 else if(view=="day")m.innerHTML=`<div class="sub"><span>${DF[sel.getDay()]}, ${sel.getDate()} ${MN[sel.getMonth()]} ${sel.getFullYear()}</span></div>`+(itemHTML(K(sel))||'<div class="empty">Nothing scheduled</div>');
@@ -149,36 +155,44 @@ $("#today").onclick=()=>{sel=new Date();cur=new Date(sel.getFullYear(),sel.getMo
 $("#seg").onclick=e=>{const v=e.target.dataset.v;if(v){view=v;render()}};
 function setTab(n){tab=n;["#n1","#n2","#n3"].forEach((s,i)=>$(s).className=i+1==n?"on":"");$("#fab").style.transform=n==3?"scale(0)":"";render()}
 $("#n1").onclick=()=>setTab(1);$("#n2").onclick=()=>setTab(2);$("#n3").onclick=()=>setTab(3);
-$("#main").onclick=e=>{if(tab==3)return setClick(e);const d=e.target.closest("[data-del]");if(d){R=R.filter(r=>r.id!=d.dataset.del);save();render();return}
+$("#main").onclick=e=>{if(tab==3)return setClick(e);const d=e.target.closest("[data-del]");if(d){const gone=R.find(r=>r.id==d.dataset.del);R=R.filter(r=>r.id!=d.dataset.del);if(gone){SNOOZES=SNOOZES.filter(x=>x.reminderId!==gone.id);saveSnoozes()}save();render();return}
 const m=e.target.closest("[data-m]");if(m){cur=new Date(cur.getFullYear(),+m.dataset.m,1);sel=new Date(cur);view="month";render();return}
-const c=e.target.closest("[data-k]");if(c){const[y,mo,da]=c.dataset.k.split("-").map(Number);sel=new Date(y,mo-1,da);if(view=="month"){cur=new Date(y,mo-1,1)}render();fx(c.dataset.k)}};
+const ed=e.target.closest("[data-edit]");if(ed){editReminder(ed.dataset.edit);return}const c=e.target.closest("[data-k]");if(c){const[y,mo,da]=c.dataset.k.split("-").map(Number);sel=new Date(y,mo-1,da);if(view=="month"){cur=new Date(y,mo-1,1)}render();fx(c.dataset.k)}};
 let sx=0;$("#main").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("#main").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&tab==1)shift(dx<0?1:-1)},{passive:true});
 // Android app: edge-to-edge insets and system bar icon colours
 function bars(){try{if(window.AppInsets){const[t,b]=AppInsets.insets().split(","),r=document.documentElement.style;r.setProperty("--sat",t+"px");r.setProperty("--sab",b+"px");AppInsets.dark(S.theme=="dark"||(S.theme=="system"&&matchMedia("(prefers-color-scheme: dark)").matches))}}catch(e){}}
 window.__ins=bars;try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",bars)}catch(e){}
-// native notifications (Android app)
+// Native notifications. Android actions are registered once; schedules are rebuilt from saved reminders.
 const LN=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?Capacitor.Plugins.LocalNotifications:null;
-if(LN)try{LN.createChannel({id:"rem",name:"Reminders",importance:5,vibration:true,visibility:1})}catch(e){}
-async function sched(){if(!LN)return;try{const p=await LN.checkPermissions();if(p.display!="granted")return;const pd=await LN.getPending();if(pd.notifications.length)await LN.cancel({notifications:pd.notifications.map(n=>({id:n.id}))});const now=new Date(),ns=[];
+let SNOOZES=[];try{SNOOZES=JSON.parse(localStorage.getItem("calender_snoozes")||"[]")}catch(e){}
+const saveSnoozes=()=>{try{localStorage.setItem("calender_snoozes",JSON.stringify(SNOOZES))}catch(e){}};
+const notifId=id=>{let x=2166136261;for(const c of String(id)){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return (x>>>0)%1900000000+1000};
+let actionTypesReady=Promise.resolve();if(LN){try{LN.createChannel({id:"rem",name:"Reminders",importance:5,vibration:true,visibility:1});actionTypesReady=LN.registerActionTypes({types:[{id:"REMINDER_ACTIONS",actions:[{id:"snooze",title:"Snooze 10 min"},{id:"done",title:"Done"}]}]})}catch(e){}}
+async function sched(){if(!LN)return;try{await actionTypesReady;const p=await LN.checkPermissions();if(p.display!="granted")return;const pd=await LN.getPending();if(pd.notifications.length)await LN.cancel({notifications:pd.notifications.map(n=>({id:n.id}))});const now=new Date(),ns=[];
 R.forEach(r=>{const[y,m,d]=r.date.split("-").map(Number),[h,mi]=r.time.split(":").map(Number);let at=new Date(y,m-1,d,h,mi);
 if(at<=now){if(r.rep=="n")return;if(r.rep=="d"){at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,mi);if(at<=now)at.setDate(at.getDate()+1)}else if(r.rep=="w")while(at<=now)at.setDate(at.getDate()+7);else while(at<=now)at.setFullYear(at.getFullYear()+1)}
 const sc={at,allowWhileIdle:true};if(r.rep!="n"){sc.repeats=true;sc.every={d:"day",w:"week",y:"year"}[r.rep]}
-ns.push({id:r.id%2e9|0,title:"⏰ "+r.title,body:tm12(r.time),channelId:"rem",smallIcon:"ic_stat_calender",schedule:sc})});
-if(ns.length)await LN.schedule({notifications:ns})}catch(e){}}
+ns.push({id:notifId(r.id),title:"⏰ "+r.title,body:tm12(r.time),channelId:"rem",smallIcon:"ic_stat_calender",actionTypeId:"REMINDER_ACTIONS",extra:{reminderId:r.id},schedule:sc})});
+SNOOZES=SNOOZES.filter(x=>new Date(x.at)>now);saveSnoozes();SNOOZES.forEach(x=>ns.push({id:x.id,title:"⏰ "+x.title,body:"Snoozed reminder",channelId:"rem",smallIcon:"ic_stat_calender",actionTypeId:"REMINDER_ACTIONS",extra:{reminderId:x.reminderId,snoozed:true},schedule:{at:new Date(x.at),allowWhileIdle:true}}));
+if(ns.length)await LN.schedule({notifications:ns})}catch(e){console.warn("Reminder scheduling failed",e)}}
+if(LN)try{LN.addListener("localNotificationActionPerformed",async ev=>{const id=ev.notification&&ev.notification.id,action=ev.actionId;const snooze=SNOOZES.find(x=>x.id===id);let r=snooze?R.find(x=>x.id==snooze.reminderId):R.find(x=>notifId(x.id)===id);if(!r)return;
+if(action==="snooze"){const at=new Date(Date.now()+10*60000),sid=notifId(String(r.id)+"-snooze-"+at.getTime());SNOOZES.push({id:sid,reminderId:r.id,title:r.title,at:at.toISOString()});saveSnoozes();toast("Snoozed: "+r.title,"10 minutes from now");await sched()}
+else if(action==="done"){const today=K(new Date());r.fired=today;SNOOZES=SNOOZES.filter(x=>x.reminderId!==r.id);saveSnoozes();save();toast("Done",r.title);render()}
+})}catch(e){}
 // settings
 const ACC=["#e8392f","#ff7a00","#f5b700","#2db35d","#0aa5a5","#2f7bff","#7a4dff","#e91e8c"];
 function settings(){$("#title").innerHTML="Sett<span>ings</span>";const row=(t,s,c)=>`<div class="st"><div>${t}<small>${s}</small></div>${c}</div>`,tg=k=>`<button class="tg ${S[k]?"on":""}" data-t="${k}" aria-label="Toggle"></button>`;
 const np=LN?"default":"Notification" in window?Notification.permission:"unsupported";
 $("#main").innerHTML=`<div class="sg"><div class="sl">Appearance</div><div class="st"><div>Theme</div><div class="sc">${["light","dark","system"].map(t=>`<button data-th="${t}" class="${S.theme==t?"on":""}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></div><div class="st col"><div>Accent colour</div><div class="sw">${ACC.map(c=>`<i data-a="${c}" class="${S.acc==c?"on":""}" style="background:${c}"></i>`).join("")}<input type="color" id="ac" value="${S.acc}" aria-label="Custom colour"></div></div></div>`+
 `<div class="sg"><div class="sl">Calendar</div>${row("Week starts on Monday","Changes all views",tg("ws"))}${row("Holiday names","Show under dates in Month view",tg("lab"))}${row("Festival animations","Snow, fireworks and more when you tap a festival",tg("fx"))}</div>`+
-`<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked in browser settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np=="default"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2027","")}</div>`;
+`<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked in browser settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np=="default"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2030 · lunar dates approximate","")}</div>`;
 $("#ac").oninput=e=>{S.acc=e.target.value;apply();sv();document.querySelectorAll(".sw i").forEach(i=>i.classList.remove("on"))}}
 function setClick(e){const t=e.target;let x;
 if(x=t.closest("[data-t]")){const k=x.dataset.t;S[k]=S[k]?0:1;x.classList.toggle("on")}
 else if(x=t.closest("[data-th]")){S.theme=x.dataset.th;document.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("on",b==x));apply()}
 else if(x=t.closest("[data-a]")){S.acc=x.dataset.a;$("#ac").value=S.acc;document.querySelectorAll("[data-a]").forEach(b=>b.classList.toggle("on",b==x));apply()}
 else if(t.id=="np"){try{(LN?LN.requestPermissions().then(()=>{sched();settings()}):Notification.requestPermission().then(settings))}catch(x){}}
-else if(t.id=="cl"){if(t.dataset.s){R=[];save();settings()}else{t.dataset.s=1;t.textContent="Tap to confirm";setTimeout(()=>{t.dataset.s="";t.textContent="Clear"},3000)}}
+else if(t.id=="cl"){if(t.dataset.s){R=[];SNOOZES=[];saveSnoozes();save();settings()}else{t.dataset.s=1;t.textContent="Tap to confirm";setTimeout(()=>{t.dataset.s="";t.textContent="Clear"},3000)}}
 sv()}
 // festival effects
 const PI=["#ff9933","#ffffff","#138808"],PD=["#ffb703","#ff6b35","#fff","#f72585","#ffd166"];
@@ -197,18 +211,17 @@ const fade=Math.max(0,Math.min(1,(dur-e)/900));
 P.forEach(p=>{p.x+=p.vx+(p.sn?Math.sin(e/600+p.ph)*.7:0);p.y+=p.vy;p.vy+=p.g;if(p.dr)p.vx*=p.dr;p.al-=p.dc;c.globalAlpha=fade*Math.max(p.al,0)*(p.max||1);
 if(p.ch){c.font=p.r+"px serif";c.fillText(p.ch,p.x,p.y)}else{c.fillStyle=p.col;if(p.rc)c.fillRect(p.x,p.y,p.r,p.r*.6);else{c.shadowBlur=p.glow?6:0;c.shadowColor="#fff";c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}}});
 c.globalAlpha=1;if(e<dur)FXA=requestAnimationFrame(f);else c.clearRect(0,0,W,H)})(T0)}
-// reminders
-function openSheet(){const n=new Date();n.setHours(n.getHours()+1,0);$("#fd").value=K(sel);$("#fm").value=p2(n.getHours())+":00";$("#ft").value="";$("#fr").value="n";$("#sh").classList.add("on");$("#fab").classList.add("x");setTimeout(()=>$("#ft").focus(),50)}
-function shut(){$("#sh").classList.remove("on");$("#fab").classList.remove("x")}
+// Reminder editor
+let editingId=null;
+function openSheet(){const n=new Date();n.setHours(n.getHours()+1,0);editingId=null;$("#sheetTitle").textContent="New reminder";$("#saveReminder").textContent="Save";$("#fd").value=K(sel);$("#fm").value=p2(n.getHours())+":00";$("#ft").value="";$("#fr").value="n";$("#sh").classList.add("on");$("#fab").classList.add("x");setTimeout(()=>$("#ft").focus(),50)}
+function editReminder(id){const r=R.find(x=>String(x.id)===String(id));if(!r)return;editingId=r.id;$("#sheetTitle").textContent="Edit reminder";$("#saveReminder").textContent="Update";$("#fd").value=r.date;$("#fm").value=r.time;$("#ft").value=r.title;$("#fr").value=r.rep;$("#sh").classList.add("on");$("#fab").classList.add("x")}
+function shut(){$("#sh").classList.remove("on");$("#fab").classList.remove("x");editingId=null}
 $("#fab").onclick=()=>$("#sh").classList.contains("on")?shut():openSheet();$("#fc").onclick=shut;$("#sh").onclick=e=>{if(e.target.id=="sh")shut()};
-$("#f").onsubmit=e=>{e.preventDefault();const t=new Date(),r={id:Date.now(),title:$("#ft").value.trim(),date:$("#fd").value,time:$("#fm").value,rep:$("#fr").value,fired:""};
-if(r.date==K(t)&&r.time<=p2(t.getHours())+":"+p2(t.getMinutes()))r.fired=K(t);R.push(r);save();if(LN)try{LN.requestPermissions().then(sched)}catch(x){}shut();
-if("Notification" in window&&Notification.permission=="default")try{Notification.requestPermission()}catch(x){}
-const[y,mo,da]=r.date.split("-").map(Number);sel=new Date(y,mo-1,da);cur=new Date(y,mo-1,1);render()};
+$("#f").onsubmit=e=>{e.preventDefault();const t=new Date(),data={title:$("#ft").value.trim(),date:$("#fd").value,time:$("#fm").value,rep:$("#fr").value};if(editingId!==null){const r=R.find(x=>x.id===editingId);if(r){Object.assign(r,data);r.fired="";SNOOZES=SNOOZES.filter(x=>x.reminderId!==r.id);saveSnoozes()}}else{const r={id:Date.now(),...data,fired:""};if(r.date===K(t)&&r.time<=p2(t.getHours())+":"+p2(t.getMinutes()))r.fired=K(t);R.push(r)}save();if(LN)LN.requestPermissions().then(sched);shut();if("Notification" in window&&Notification.permission=="default")try{Notification.requestPermission()}catch(x){}const[y,mo,da]=data.date.split("-").map(Number);sel=new Date(y,mo-1,da);cur=new Date(y,mo-1,1);render()};
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.4)}catch(e){}}
 function toast(t,s){$("#toast").firstElementChild.innerHTML=`<b>⏰ ${esc(t)}</b><small>${s}</small>`;$("#toast").classList.add("on")}
 $("#tx").onclick=()=>$("#toast").classList.remove("on");
-function check(){const n=new Date(),k=K(n),t=p2(n.getHours())+":"+p2(n.getMinutes());let ch=0;R.forEach(r=>{if(occ(r,k)&&r.time<=t&&r.fired!==k){r.fired=k;ch=1;toast(r.title,tm12(r.time));beep();try{if(navigator.vibrate)navigator.vibrate([200,100,200]);if("Notification" in window&&Notification.permission=="granted")new Notification("Calender",{body:r.title+" · "+tm12(r.time)})}catch(e){}}});if(ch){save();render()}}
+function check(){const n=new Date(),k=K(n),t=p2(n.getHours())+":"+p2(n.getMinutes());let ch=0;R.forEach(r=>{if(occ(r,k)&&r.time<=t&&r.fired!==k){r.fired=k;ch=1;toast(r.title,tm12(r.time));beep();try{if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!LN&&"Notification" in window&&Notification.permission=="granted")new Notification("Calender",{body:r.title+" · "+tm12(r.time)})}catch(e){}}});if(ch){save();render()}}
 setInterval(check,15000);check();apply();sched();setTimeout(bars,300);setTimeout(bars,1200);
 render();
 </script>
