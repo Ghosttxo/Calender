@@ -25,6 +25,10 @@ public class MainActivity extends BridgeActivity {
     int bg = night ? 0xFF141414 : 0xFFFBFAF8;
     win.getDecorView().setBackgroundColor(bg);
     getBridge().getWebView().setBackgroundColor(bg);
+    android.webkit.WebSettings ws = getBridge().getWebView().getSettings();
+    ws.setSupportZoom(false);
+    ws.setBuiltInZoomControls(false);
+    ws.setDisplayZoomControls(false);
     WindowCompat.setDecorFitsSystemWindows(win, false);
     win.setStatusBarColor(Color.TRANSPARENT);
     win.setNavigationBarColor(Color.TRANSPARENT);
@@ -51,9 +55,8 @@ public class MainActivity extends BridgeActivity {
     }, "AppInsets");
     ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, wi) -> {
       Insets s = wi.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-      Insets ime = wi.getInsets(WindowInsetsCompat.Type.ime());
       top = s.top;
-      bottom = Math.max(s.bottom, ime.bottom);
+      bottom = s.bottom;
       getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript("window.__ins&&window.__ins()", null));
       return wi;
     });
