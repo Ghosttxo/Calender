@@ -22,3 +22,8 @@ Phone test checklist:
 6. For best reliability, allow exact alarms if Android asks and exempt Calender from aggressive battery restrictions if your phone offers that setting.
 
 Note: Battery-saver behavior differs by Android manufacturer. The app cannot guarantee exact delivery when the OS or manufacturer blocks alarms. Repeating alarms can be deferred by Android Doze.
+
+Liquid Glass appearance update:
+- Open Settings -> Calendar -> Liquid Glass to enable or disable the translucent glass appearance.
+- The preference is saved locally and applies to the bottom navigation, view selector (Year/Month/Week/Day/Agenda), header controls, reminder cards, settings cards, holiday cards, and reminder sheet.
+- Uses CSS backdrop blur and translucent highlights; older Android WebViews without backdrop-filter use solid fallback surfaces.

@@ -83,6 +83,51 @@ nav button{width:74px}
 #sh.on form{transform:none;opacity:1}#sh.on form>*{animation:in .4s .12s cubic-bezier(.2,.8,.2,1) backwards}
 #fab{z-index:6}#fab.x{transform:rotate(135deg)}
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}input,select{-webkit-user-select:text;user-select:text;touch-action:manipulation}#sh form{overscroll-behavior:contain}
+
+/* Optional Liquid Glass system appearance */
+:root[data-glass="on"]{
+ --glass-fill:rgba(255,255,255,.48);
+ --glass-edge:rgba(255,255,255,.72);
+ --glass-shadow:0 10px 30px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(255,255,255,.24);
+ --glass-blur:24px;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"])[data-glass="on"]{--glass-fill:rgba(35,37,43,.58);--glass-edge:rgba(255,255,255,.19);--glass-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.06)}}
+:root[data-theme="dark"][data-glass="on"]{--glass-fill:rgba(35,37,43,.58);--glass-edge:rgba(255,255,255,.19);--glass-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.06)}
+:root[data-glass="on"] nav,
+:root[data-glass="on"] #seg,
+:root[data-glass="on"] .pill,
+:root[data-glass="on"] .rb,
+:root[data-glass="on"] #fab,
+:root[data-glass="on"] .it,
+:root[data-glass="on"] .sg,
+:root[data-glass="on"] .hc,
+:root[data-glass="on"] #sh form,
+:root[data-glass="on"] .tg,
+:root[data-glass="on"] .sc{
+ background:var(--glass-fill)!important;
+ border:1px solid var(--glass-edge);
+ box-shadow:var(--glass-shadow);
+ -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);
+ backdrop-filter:blur(var(--glass-blur)) saturate(180%);
+}
+:root[data-glass="on"] nav,
+:root[data-glass="on"] #seg,
+:root[data-glass="on"] .pill,
+:root[data-glass="on"] .rb,
+:root[data-glass="on"] #fab,
+:root[data-glass="on"] .it,
+:root[data-glass="on"] .sg,
+:root[data-glass="on"] .hc,
+:root[data-glass="on"] #sh form{isolation:isolate;overflow:hidden}
+:root[data-glass="on"] .it,:root[data-glass="on"] .sg,:root[data-glass="on"] .hc{position:relative}
+:root[data-glass="on"] nav{border-radius:34px;padding:6px}
+:root[data-glass="on"] #seg{border-radius:28px}
+:root[data-glass="on"] nav .gl,:root[data-glass="on"] #seg .gl{background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.42);box-shadow:0 2px 12px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root[data-glass="on"] nav button.on{color:var(--red)}
+:root[data-glass="on"] .tg{border:1px solid rgba(255,255,255,.32)}
+:root[data-glass="on"] #fab{background:color-mix(in srgb,var(--red) 78%,transparent)!important;color:#fff}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){:root[data-glass="on"] nav,:root[data-glass="on"] #seg,:root[data-glass="on"] .pill,:root[data-glass="on"] .rb,:root[data-glass="on"] .it,:root[data-glass="on"] .sg{background:var(--pill)!important}}
+
 </style>
 </head>
 <body>
@@ -103,10 +148,10 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-beha
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const p2=n=>String(n).padStart(2,"0"),K=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
 const $=s=>document.querySelector(s);
-let S={theme:"system",acc:"#e8392f",ws:0,fx:1,lab:1};try{Object.assign(S,JSON.parse(localStorage.getItem("calender_s")||"{}"))}catch(e){}
+let S={theme:"system",acc:"#e8392f",ws:0,fx:1,lab:1,glass:0};try{Object.assign(S,JSON.parse(localStorage.getItem("calender_s")||"{}"))}catch(e){}
 const sv=()=>{try{localStorage.setItem("calender_s",JSON.stringify(S))}catch(e){}};
 const WD=()=>S.ws?[...DN.slice(1),DN[0]]:DN;
-function apply(){const r=document.documentElement;if(S.theme=="system")r.removeAttribute("data-theme");else r.dataset.theme=S.theme;r.style.setProperty("--red",S.acc);bars()}
+function apply(){const r=document.documentElement;if(S.theme=="system")r.removeAttribute("data-theme");else r.dataset.theme=S.theme;r.dataset.glass=S.glass?"on":"off";r.style.setProperty("--red",S.acc);bars()}
 // [month,day,name,isPublicHoliday] fixed dates
 const FIX=[[1,1,"New Year’s Day",1],[1,14,"Pongal",1],[1,26,"Republic Day",1],[2,14,"Valentine’s Day"],[3,8,"Women’s Day"],[4,14,"Tamil New Year",1],[4,22,"Earth Day"],[5,1,"Labour Day",1],[6,5,"Environment Day"],[8,15,"Independence Day",1],[9,5,"Teachers’ Day"],[10,2,"Gandhi Jayanti",1],[10,31,"Halloween"],[11,14,"Children’s Day"],[12,24,"Christmas Eve"],[12,25,"Christmas",1],[12,31,"New Year’s Eve"]];
 // movable festivals (dates are best-known/approximate for lunar events)
@@ -184,11 +229,11 @@ const ACC=["#e8392f","#ff7a00","#f5b700","#2db35d","#0aa5a5","#2f7bff","#7a4dff"
 function settings(){$("#title").innerHTML="Sett<span>ings</span>";const row=(t,s,c)=>`<div class="st"><div>${t}<small>${s}</small></div>${c}</div>`,tg=k=>`<button class="tg ${S[k]?"on":""}" data-t="${k}" aria-label="Toggle"></button>`;
 const np=LN?"default":"Notification" in window?Notification.permission:"unsupported";
 $("#main").innerHTML=`<div class="sg"><div class="sl">Appearance</div><div class="st"><div>Theme</div><div class="sc">${["light","dark","system"].map(t=>`<button data-th="${t}" class="${S.theme==t?"on":""}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></div><div class="st col"><div>Accent colour</div><div class="sw">${ACC.map(c=>`<i data-a="${c}" class="${S.acc==c?"on":""}" style="background:${c}"></i>`).join("")}<input type="color" id="ac" value="${S.acc}" aria-label="Custom colour"></div></div></div>`+
-`<div class="sg"><div class="sl">Calendar</div>${row("Week starts on Monday","Changes all views",tg("ws"))}${row("Holiday names","Show under dates in Month view",tg("lab"))}${row("Festival animations","Snow, fireworks and more when you tap a festival",tg("fx"))}</div>`+
+`<div class="sg"><div class="sl">Calendar</div>${row("Liquid Glass","Translucent, blurred glass surfaces throughout the app",tg("glass"))}${row("Week starts on Monday","Changes all views",tg("ws"))}${row("Holiday names","Show under dates in Month view",tg("lab"))}${row("Festival animations","Snow, fireworks and more when you tap a festival",tg("fx"))}</div>`+
 `<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked in browser settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np=="default"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2030 · lunar dates approximate","")}</div>`;
 $("#ac").oninput=e=>{S.acc=e.target.value;apply();sv();document.querySelectorAll(".sw i").forEach(i=>i.classList.remove("on"))}}
 function setClick(e){const t=e.target;let x;
-if(x=t.closest("[data-t]")){const k=x.dataset.t;S[k]=S[k]?0:1;x.classList.toggle("on")}
+if(x=t.closest("[data-t]")){const k=x.dataset.t;S[k]=S[k]?0:1;x.classList.toggle("on");apply()}
 else if(x=t.closest("[data-th]")){S.theme=x.dataset.th;document.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("on",b==x));apply()}
 else if(x=t.closest("[data-a]")){S.acc=x.dataset.a;$("#ac").value=S.acc;document.querySelectorAll("[data-a]").forEach(b=>b.classList.toggle("on",b==x));apply()}
 else if(t.id=="np"){try{(LN?LN.requestPermissions().then(()=>{sched();settings()}):Notification.requestPermission().then(settings))}catch(x){}}
