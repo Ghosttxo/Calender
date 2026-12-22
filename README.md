@@ -20,9 +20,7 @@ Calendar views, local reminders, festival annotations, and a choice of classic o
 ## Preview
 
 <div align="center">
-  <img src="screenshots/calendar-month.webp" alt="Calender showing the December 2026 month view in dark theme" width="300">
-  <br>
-  <sub>Month view · Dark theme</sub>
+  <sub>Month view · Dark theme · December 2026</sub>
 </div>
 
 ## What’s inside
