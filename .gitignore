@@ -1,18 +1,21 @@
-# Dependencies and generated Android project
+# Node / Capacitor
 node_modules/
-android/
-.gradle/
-**/.gradle/
-local.properties
+android/.gradle/
+android/build/
+android/app/build/
+dist/
 
-# Signing material and secrets
+# Local signing material and secrets
 *.jks
 *.keystore
 *.p12
+*.pem
+*.key
 .env
 .env.*
+!.env.example
 
-# Build outputs
-*.apk
-*.aab
-*.ap_
+# IDE and OS files
+.DS_Store
+.idea/
+.vscode/
