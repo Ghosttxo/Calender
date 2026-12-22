@@ -50,6 +50,11 @@ jobs:
         run: |
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' android/app/src/main/AndroidManifest.xml
 
+      - name: Generate dynamic date icons
+        run: |
+          mkdir -p scripts
+          python3 scripts/setup_date_icons.py
+
       - name: Splash colours
         run: |
           R=android/app/src/main/res
