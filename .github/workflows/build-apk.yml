@@ -53,12 +53,29 @@ jobs:
 
       - run: npx cap sync android
 
-      - name: Build test APK
-        run: ./gradlew assembleDebug
+      - name: Build release variant and generate temporary debug key
         working-directory: android
+        run: ./gradlew assembleDebug assembleRelease
+
+      - name: Sign release APK with temporary debug key
+        run: |
+          set -euo pipefail
+          UNSIGNED="$(find android/app/build/outputs/apk/release -maxdepth 1 -name '*unsigned*.apk' -print -quit)"
+          test -n "$UNSIGNED"
+          BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          ALIGNED="android/app/build/outputs/apk/release/app-release-aligned.apk"
+          SIGNED="android/app/build/outputs/apk/release/Calender-release-test.apk"
+          "$BT/zipalign" -f 4 "$UNSIGNED" "$ALIGNED"
+          "$BT/apksigner" sign \
+            --ks "$HOME/.android/debug.keystore" \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            --out "$SIGNED" "$ALIGNED"
+          "$BT/apksigner" verify "$SIGNED"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Calender-test-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Calender-release-test-APK
+          path: android/app/build/outputs/apk/release/Calender-release-test.apk
           if-no-files-found: error
