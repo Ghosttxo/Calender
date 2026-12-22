@@ -5,7 +5,9 @@ import struct
 import zlib
 import xml.etree.ElementTree as ET
 
-ANDROID = "{http://schemas.android.com/apk/res/android}"
+ANDROID_URI = "http://schemas.android.com/apk/res/android"
+ANDROID = "{" + ANDROID_URI + "}"
+ET.register_namespace("android", ANDROID_URI)
 RES = "android/app/src/main/res"
 MANIFEST = "android/app/src/main/AndroidManifest.xml"
 
