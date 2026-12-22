@@ -51,6 +51,15 @@ Plan your days, keep track of reminders, and make the calendar feel like yours.
 
 <img width="1260" height="2750" alt="Screenshot_20261222_160031" src="https://github.com/user-attachments/assets/e99a8f89-d0c1-48c4-a8e6-1807b82723e7" />
 
+<img width="1260" height="2750" alt="Screenshot_20261222_160038" src="https://github.com/user-attachments/assets/731656b1-6f1d-46b9-a720-fc2d61a961b8" />
+
+
+<img width="1260" height="2750" alt="Screenshot_20261222_160053" src="https://github.com/user-attachments/assets/88088d87-5acc-436b-bd20-2573b7e53d8b" />
+
+
+<img width="1260" height="2750" alt="Screenshot_20261222_160102" src="https://github.com/user-attachments/assets/95fa559c-0dd4-4cb9-88fc-5e831b0eee2f" />
+
+
 
 ## Download and install
 
