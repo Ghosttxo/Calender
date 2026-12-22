@@ -53,13 +53,21 @@ jobs:
 
       - run: npx cap sync android
 
-      - name: Build release variant and generate temporary debug key
+      - name: Build release APK
         working-directory: android
-        run: ./gradlew assembleDebug assembleRelease
+        run: ./gradlew assembleRelease
 
       - name: Sign release APK with temporary debug key
         run: |
           set -euo pipefail
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
           UNSIGNED="$(find android/app/build/outputs/apk/release -maxdepth 1 -name '*unsigned*.apk' -print -quit)"
           test -n "$UNSIGNED"
           BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
