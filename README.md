@@ -8,7 +8,9 @@
 
 Plan your days, keep track of reminders, and make the calendar feel like yours.
 
-[**Download**](https://github.com/Ghosttxo/Calender/releases) · [Report a bug](https://github.com/Ghosttxo/Calender/issues) · [View source](https://github.com/Ghosttxo/Calender)
+[<img src="https://img.shields.io/badge/Download-Android%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />](https://github.com/Ghosttxo/Calender/raw/refs/heads/main/releases/Calender.apk)
+
+[Report a bug](https://github.com/Ghosttxo/Calender/issues) · [View source](https://github.com/Ghosttxo/Calender)
 
 </div>
 
@@ -66,14 +68,29 @@ Plan your days, keep track of reminders, and make the calendar feel like yours.
 
 </div>
 
-## Download and install
+## Download
 
-1. Open the [GitHub Releases](https://github.com/Ghosttxo/Calender/releases) page.
-2. Download the APK attached to the release.
-3. Open the APK on your Android device and follow Android's installation prompts.
-4. Grant notification permission if you want reminder alerts.
+<div align="center">
 
-**Calender is not currently distributed through Google Play.** Only install APKs from releases published by this project.
+### Get Calender for Android
+
+Download the APK directly from this repository.
+
+[**⬇ Download Calender.apk**](https://github.com/Ghosttxo/Calender/raw/refs/heads/main/releases/Calender.apk)
+
+<sub>APK size: approximately 2.8 MB · Android installation file</sub>
+
+</div>
+
+### Installation
+
+1. Download **Calender.apk** using the link above.
+2. Open the downloaded file on your Android device.
+3. If Android asks, allow your browser or file manager to install apps from that source.
+4. Continue with the installation and open Calender.
+5. Grant notification permission if you want reminder alerts.
+
+> **Note:** Calender is distributed as an APK from this GitHub repository and is not currently listed on Google Play. Android may show a warning when installing apps from outside the Play Store.
 
 ## Privacy
 
