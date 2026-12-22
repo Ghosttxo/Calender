@@ -1,5 +1,10 @@
 package com.calender.app;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.Settings;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
@@ -41,6 +46,26 @@ public class MainActivity extends BridgeActivity {
     getBridge().getWebView().addJavascriptInterface(new Object() {
       @JavascriptInterface
       public String insets() { return (top / d) + "," + (bottom / d); }
+
+      @JavascriptInterface
+      public boolean requestNotifications() {
+        if (Build.VERSION.SDK_INT < 33) return false;
+        runOnUiThread(() -> {
+          if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 4102);
+          }
+        });
+        return true;
+      }
+
+      @JavascriptInterface
+      public void openNotificationSettings() {
+        runOnUiThread(() -> {
+          Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+          intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+          startActivity(intent);
+        });
+      }
 
       @JavascriptInterface
       public void dark(final boolean dk) {

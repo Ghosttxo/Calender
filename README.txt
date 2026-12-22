@@ -27,3 +27,9 @@ Liquid Glass appearance update:
 - Open Settings -> Calendar -> Liquid Glass to enable or disable the translucent glass appearance.
 - The preference is saved locally and applies to the bottom navigation, view selector (Year/Month/Week/Day/Agenda), header controls, reminder cards, settings cards, holiday cards, and reminder sheet.
 - Uses CSS backdrop blur and translucent highlights; older Android WebViews without backdrop-filter use solid fallback surfaces.
+
+Polish update:
+- Android notification Allow button now invokes the native Android 13+ POST_NOTIFICATIONS runtime permission dialog; if permission is already blocked, open Calender's notification settings from Android app settings.
+- Light haptic feedback on interactive taps and month swipes.
+- Month navigation now slides horizontally in the direction of travel.
+- Android 12+ launch screen uses the Calender calendar launcher icon on the app's splash background.

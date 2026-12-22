@@ -59,7 +59,12 @@ nav button{border:0;background:none;color:var(--mut);width:84px;padding:8px 0;bo
 .bt{display:flex;gap:10px;margin-top:18px}.bt button{flex:1;padding:14px;border-radius:24px;border:0;font-size:16px;cursor:pointer;background:var(--pill);color:var(--fg)}.bt .ok{background:var(--red);color:#fff;font-weight:700}
 #toast{position:absolute;left:12px;right:12px;top:10px;background:#222;color:#fff;border-radius:20px;padding:14px 16px;display:none;z-index:9;align-items:center;gap:10px}
 #toast.on{display:flex}#toast div{flex:1}#toast small{opacity:.7;display:block}#toast button{background:var(--red);color:#fff;border:0;border-radius:16px;padding:8px 14px}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes monthSlideLeft{from{opacity:.65;transform:translateX(34px)}to{opacity:1;transform:translateX(0)}}
+@keyframes monthSlideRight{from{opacity:.65;transform:translateX(-34px)}to{opacity:1;transform:translateX(0)}}
+#main.slide-left{animation:monthSlideLeft .28s cubic-bezier(.2,.75,.25,1)}
+#main.slide-right{animation:monthSlideRight .28s cubic-bezier(.2,.75,.25,1)}
+@media(prefers-reduced-motion:reduce){#main.slide-left,#main.slide-right{animation:none}}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}}
 .an{animation:in .38s cubic-bezier(.2,.8,.2,1)}.it,.hc{animation:in .4s cubic-bezier(.2,.8,.2,1) backwards}.dh{animation:in .4s backwards}
 .c{transition:background .25s,box-shadow .25s,transform .15s}.c:active{transform:scale(.9)}.c.s b{animation:pop .35s}.c.t::after{animation:in .6s backwards}
 #seg button,nav button,.pill button,.rb{transition:background .25s,color .25s,transform .15s,box-shadow .25s}#seg button:active,nav button:active,.pill button:active,.rb:active{transform:scale(.9)}
@@ -187,14 +192,14 @@ return`<div class="dow">${WD().map(d=>`<div>${d}</div>`).join("")}</div><div cla
 function detail(){const k=K(sel),h=hol(k);return`<div class="sub"><span>${DF[sel.getDay()]}, ${sel.getDate()} ${MN[sel.getMonth()]} ${sel.getFullYear()}</span></div>`+(h.length?`<div class="hc"><h2>${h[0].n}</h2><p>${h[0].o?"Public holiday":"Festival / observance"}${h.length>1?" · also "+h.slice(1).map(x=>x.n).join(", "):""}</p></div>`:"")+rems(k).map(()=>"").join("")+itemHTML(k).replace(/<div class="it hol">.*?<\/div><\/div>/g,"")}
 function year(){const y=cur.getFullYear();let h='<div class="yr">';for(let m=0;m<12;m++){const f=(new Date(y,m,1).getDay()-S.ws+7)%7,n=new Date(y,m+1,0).getDate();let c=WD().map(d=>`<div style="color:var(--mut)">${d[0]}</div>`).join("");for(let i=0;i<f;i++)c+="<div></div>";for(let i=1;i<=n;i++){const k=y+"-"+p2(m+1)+"-"+p2(i);c+=`<div class="${k==TK()?"t":hol(k).some(x=>x.o)?"h":""}">${i}</div>`}h+=`<div class="ym ${m==new Date().getMonth()&&y==new Date().getFullYear()?"cur":""}" data-m="${m}"><h4>${MN[m].slice(0,3)}</h4><div class="mg">${c}</div></div>`}return h+"</div>"}
 function list(start,n){let h="";for(let i=0;i<n;i++){const d=new Date(start);d.setDate(d.getDate()+i);const k=K(d);const it=itemHTML(k);if(it||view=="week")h+=`<div class="dh ${k==TK()?"t":""}" data-k="${k}">${DF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}${k==TK()?" · Today":""}</div>`+(it||'<div class="empty" style="padding:6px">—</div>')}return h||'<div class="empty">Nothing coming up</div>'}
-let SIG="";function render(){head();const m=$("#main");const g=tab+view+cur.getFullYear()+cur.getMonth()+(view=="day"||view=="week"||tab==2?K(sel):"");if(g!=SIG){SIG=g;m.classList.remove("an");void m.offsetWidth;m.classList.add("an")}
+let SIG="";function render(){head();const m=$("#main");const g=tab+view+cur.getFullYear()+cur.getMonth()+(view=="day"||view=="week"||tab==2?K(sel):"");if(g!=SIG){SIG=g;m.classList.remove("an","slide-left","slide-right");void m.offsetWidth;if(slideDirection){m.classList.add("slide-"+slideDirection);slideDirection=""}else m.classList.add("an")}
 if(tab==3){settings();return}
 if(tab==2){let rs=[...R].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));m.innerHTML=rs.length?rs.map(r=>`<div class="it" data-edit="${r.id}"><div class="tm">${tm12(r.time)}</div><div class="nm">${esc(r.title)}<small>${r.date} · ${{n:"One time",d:"Daily",w:"Weekly",y:"Yearly"}[r.rep]} · Tap to edit</small></div><button data-del="${r.id}" aria-label="Delete">✕</button></div>`).join(""):'<div class="empty">No reminders yet.<br>Tap + to add one.</div>';$("#title").innerHTML="Remind<span>ers</span>";return}
 if(view=="month")m.innerHTML=month();else if(view=="year")m.innerHTML=year();
 else if(view=="week"){const s=new Date(sel);s.setDate(s.getDate()-(s.getDay()-S.ws+7)%7);m.innerHTML=list(s,7)}
 else if(view=="day")m.innerHTML=`<div class="sub"><span>${DF[sel.getDay()]}, ${sel.getDate()} ${MN[sel.getMonth()]} ${sel.getFullYear()}</span></div>`+(itemHTML(K(sel))||'<div class="empty">Nothing scheduled</div>');
 else m.innerHTML=list(new Date(),90)}
-function shift(s){if(view=="year")cur.setFullYear(cur.getFullYear()+s);else if(view=="month"){cur.setMonth(cur.getMonth()+s);sel=new Date(cur.getFullYear(),cur.getMonth(),1)}else{sel.setDate(sel.getDate()+s*(view=="week"?7:1));cur=new Date(sel.getFullYear(),sel.getMonth(),1)}render()}
+let slideDirection="";function shift(s){slideDirection=s>0?"left":"right";if(view=="year")cur.setFullYear(cur.getFullYear()+s);else if(view=="month"){cur.setMonth(cur.getMonth()+s);sel=new Date(cur.getFullYear(),cur.getMonth(),1)}else{sel.setDate(sel.getDate()+s*(view=="week"?7:1));cur=new Date(sel.getFullYear(),sel.getMonth(),1)}render()}
 $("#prev").onclick=()=>shift(-1);$("#next").onclick=()=>shift(1);
 $("#today").onclick=()=>{sel=new Date();cur=new Date(sel.getFullYear(),sel.getMonth(),1);render()};
 $("#seg").onclick=e=>{const v=e.target.dataset.v;if(v){view=v;render()}};
@@ -203,7 +208,9 @@ $("#n1").onclick=()=>setTab(1);$("#n2").onclick=()=>setTab(2);$("#n3").onclick=(
 $("#main").onclick=e=>{if(tab==3)return setClick(e);const d=e.target.closest("[data-del]");if(d){const gone=R.find(r=>r.id==d.dataset.del);R=R.filter(r=>r.id!=d.dataset.del);if(gone){SNOOZES=SNOOZES.filter(x=>x.reminderId!==gone.id);saveSnoozes()}save();render();return}
 const m=e.target.closest("[data-m]");if(m){cur=new Date(cur.getFullYear(),+m.dataset.m,1);sel=new Date(cur);view="month";render();return}
 const ed=e.target.closest("[data-edit]");if(ed){editReminder(ed.dataset.edit);return}const c=e.target.closest("[data-k]");if(c){const[y,mo,da]=c.dataset.k.split("-").map(Number);sel=new Date(y,mo-1,da);if(view=="month"){cur=new Date(y,mo-1,1)}render();fx(c.dataset.k)}};
-let sx=0;$("#main").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("#main").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&tab==1)shift(dx<0?1:-1)},{passive:true});
+let sx=0;$("#main").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("#main").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&tab==1){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}shift(dx<0?1:-1)}},{passive:true});
+// Small, consistent haptic tick for interactive taps.
+document.addEventListener("click",e=>{if(e.target.closest("button,[role=button],.c,.ym,[data-k]")){try{if(navigator.vibrate)navigator.vibrate(10)}catch(x){}}},true);
 // Android app: edge-to-edge insets and system bar icon colours
 function bars(){try{if(window.AppInsets){const[t,b]=AppInsets.insets().split(","),r=document.documentElement.style;r.setProperty("--sat",t+"px");r.setProperty("--sab",b+"px");AppInsets.dark(S.theme=="dark"||(S.theme=="system"&&matchMedia("(prefers-color-scheme: dark)").matches))}}catch(e){}}
 window.__ins=bars;try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",bars)}catch(e){}
@@ -226,17 +233,37 @@ else if(action==="done"){const today=K(new Date());r.fired=today;SNOOZES=SNOOZES
 })}catch(e){}
 // settings
 const ACC=["#e8392f","#ff7a00","#f5b700","#2db35d","#0aa5a5","#2f7bff","#7a4dff","#e91e8c"];
-function settings(){$("#title").innerHTML="Sett<span>ings</span>";const row=(t,s,c)=>`<div class="st"><div>${t}<small>${s}</small></div>${c}</div>`,tg=k=>`<button class="tg ${S[k]?"on":""}" data-t="${k}" aria-label="Toggle"></button>`;
-const np=LN?"default":"Notification" in window?Notification.permission:"unsupported";
+async function settings(){$("#title").innerHTML="Sett<span>ings</span>";const row=(t,s,c)=>`<div class="st"><div>${t}<small>${s}</small></div>${c}</div>`,tg=k=>`<button class="tg ${S[k]?"on":""}" data-t="${k}" aria-label="Toggle"></button>`;
+let np=LN?"prompt":"Notification" in window?Notification.permission:"unsupported";if(LN){try{const perm=await LN.checkPermissions();np=perm.display==="granted"?"granted":perm.display==="denied"?"denied":"prompt"}catch(e){np="prompt"}}
 $("#main").innerHTML=`<div class="sg"><div class="sl">Appearance</div><div class="st"><div>Theme</div><div class="sc">${["light","dark","system"].map(t=>`<button data-th="${t}" class="${S.theme==t?"on":""}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></div><div class="st col"><div>Accent colour</div><div class="sw">${ACC.map(c=>`<i data-a="${c}" class="${S.acc==c?"on":""}" style="background:${c}"></i>`).join("")}<input type="color" id="ac" value="${S.acc}" aria-label="Custom colour"></div></div></div>`+
 `<div class="sg"><div class="sl">Calendar</div>${row("Liquid Glass","Translucent, blurred glass surfaces throughout the app",tg("glass"))}${row("Week starts on Monday","Changes all views",tg("ws"))}${row("Holiday names","Show under dates in Month view",tg("lab"))}${row("Festival animations","Snow, fireworks and more when you tap a festival",tg("fx"))}</div>`+
-`<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked in browser settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np=="default"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2030 · lunar dates approximate","")}</div>`;
+`<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked. Check Android app settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np!="granted"&&np!="unsupported"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2030 · lunar dates approximate","")}</div>`;
 $("#ac").oninput=e=>{S.acc=e.target.value;apply();sv();document.querySelectorAll(".sw i").forEach(i=>i.classList.remove("on"))}}
+async function requestNotificationPermission(){
+ try{
+  if(LN){
+   const before=await LN.checkPermissions();
+   if(before.display==="granted"){await sched();settings();return}
+   if(window.AppInsets&&typeof AppInsets.requestNotifications==="function"){
+    const started=AppInsets.requestNotifications();
+    if(!started){const result=await LN.requestPermissions();if(result.display==="granted")await sched()}
+    setTimeout(async()=>{try{const after=await LN.checkPermissions();if(after.display==="granted")await sched();settings()}catch(e){toast("Notifications","Check Android app notification settings.")}},900);
+   }else{
+    const result=await LN.requestPermissions();
+    if(result.display==="granted")await sched();
+    settings();
+   }
+  }else if("Notification" in window){
+   const result=await Notification.requestPermission();
+   if(result==="granted")settings();else toast("Notifications","Permission was not granted.");
+  }else toast("Notifications","This device does not support notifications.");
+ }catch(err){console.warn("Notification permission request failed",err);toast("Notifications","Open Android Settings to allow notifications.");}
+}
 function setClick(e){const t=e.target;let x;
 if(x=t.closest("[data-t]")){const k=x.dataset.t;S[k]=S[k]?0:1;x.classList.toggle("on");apply()}
 else if(x=t.closest("[data-th]")){S.theme=x.dataset.th;document.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("on",b==x));apply()}
 else if(x=t.closest("[data-a]")){S.acc=x.dataset.a;$("#ac").value=S.acc;document.querySelectorAll("[data-a]").forEach(b=>b.classList.toggle("on",b==x));apply()}
-else if(t.id=="np"){try{(LN?LN.requestPermissions().then(()=>{sched();settings()}):Notification.requestPermission().then(settings))}catch(x){}}
+else if(t.closest("#np")){requestNotificationPermission()}
 else if(t.id=="cl"){if(t.dataset.s){R=[];SNOOZES=[];saveSnoozes();save();settings()}else{t.dataset.s=1;t.textContent="Tap to confirm";setTimeout(()=>{t.dataset.s="";t.textContent="Clear"},3000)}}
 sv()}
 // festival effects
