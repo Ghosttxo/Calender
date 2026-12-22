@@ -1,90 +1,108 @@
-<!--
-  Calender README
-  Screenshot asset: screenshots/calendar-month.webp
--->
+<!-- Calender README -->
 
 <div align="center">
 
 # Calender
 
-**A clean, customizable calendar and reminder app for Android.**
+**A simple, customizable calendar and reminder app for Android.**
 
-Calendar views, local reminders, festival annotations, and a choice of classic or Liquid Glass styling.
+Plan your days, keep track of reminders, and make the calendar feel like yours.
 
-[Download APKs](https://github.com/Ghosttxo/Calender/releases) · [Report an issue](https://github.com/Ghosttxo/Calender/issues) · [Source code](https://github.com/Ghosttxo/Calender)
+[**Download**](https://github.com/Ghosttxo/Calender/releases) · [Report a bug](https://github.com/Ghosttxo/Calender/issues) · [View source](https://github.com/Ghosttxo/Calender)
 
 </div>
 
 ---
 
-## Preview
-
-<div align="center">
-  <sub>Month view · Dark theme · December 2026</sub>
-</div>
-
-## What’s inside
+## Features
 
 | Calendar | Reminders | Personalization |
-| --- | --- | --- |
+|:--|:--|:--|
 | Month, year, week, day and agenda navigation | Create, edit and delete reminders | Light, dark and system themes |
 | Holiday and festival annotations | Repeat options | Custom accent colors |
-| Customizable week start | Android local notifications | Optional Liquid Glass appearance |
+| Customizable week start | Android local notifications | Optional Liquid Glass styling |
 | Horizontal month transitions | Snooze and Done notification actions | Haptic feedback on supported devices |
 
-### Calendar at a glance
-- Navigate between calendar views and dates.
-- See holiday and festival annotations.
-- Choose which day the week starts on.
-- Fixed-date observances and calculated Easter-related dates are included.
+### Calendar
+
+- Browse dates using the available calendar views.
+- View holiday and festival annotations.
+- Choose the first day of the week.
+- Includes fixed-date observances and calculated Easter-related dates.
 - Festival coverage is limited to the years included in the app. Lunar and moon-sighting dates are approximate and may vary by region.
 
-### Reminders that stay on your device
-- Create, edit and delete reminders with dates and times.
-- Choose from the repeat options supported by the app.
-- Receive Android local notifications after granting permission.
-- Use **Snooze 10 min** or **Done** from supported notification actions.
+### Reminders
+
+- Create, edit and delete reminders.
+- Set reminders to repeat using the available repeat options.
+- Receive local Android notifications after granting notification permission.
+- Use **Snooze 10 min** and **Done** from supported notification actions.
 - Reminder data is stored locally by the app.
 
-> **Notification note:** Android permissions, battery optimization and manufacturer-specific background restrictions can delay or prevent notifications. Do not rely on Calender as the only alert for critical events.
+> **Notification reliability:** Android permissions, battery optimization and manufacturer-specific background restrictions can delay or prevent notifications. For important events, keep another reminder method as a backup.
 
 ### Make it yours
-- Light, dark and system appearance.
+
+- Light, dark and system themes.
 - Custom accent colors.
-- Optional Liquid Glass styling.
+- Optional Liquid Glass appearance.
 - Haptic feedback on supported devices.
-- Animated horizontal month transitions and customized launch-screen styling.
+- Horizontal month transitions and customized launch-screen styling.
 
-## Download
+---
 
-1. Download the APK attached to a release.
-2. Install it on your Android device. Android may ask you to allow installation from the app used to download the APK.
-3. Open Calender and grant notification permission if you want reminder alerts.
+## Screenshots
 
-**Calender is not currently distributed through Google Play.** Install APKs only from releases published by this project.
+Screenshots will be added here once the latest app captures are available.
+
+---
+
+## Download and install
+
+1. Open the [GitHub Releases](https://github.com/Ghosttxo/Calender/releases) page.
+2. Download the APK attached to the release.
+3. Open the APK on your Android device and follow Android's installation prompts.
+4. Grant notification permission if you want reminder alerts.
+
+**Calender is not currently distributed through Google Play.** Only install APKs from releases published by this project.
 
 ## Privacy
 
 Calender is designed to work without an account. Calendar preferences and reminders are stored locally, and notifications are scheduled on the device. The current project does not include an app-operated account backend, analytics SDK or advertising SDK.
 
-Read the [privacy policy source](www/privacy.html). Before a public release, the policy should be published at a stable public URL and checked against the exact APK being distributed. Update it if the app's data practices or dependencies change.
+Read the [privacy policy source](www/privacy.html). Before a public release, publish the policy at a stable public URL and verify that its statements match the exact APK being distributed. Update it if the app's data practices or dependencies change.
 
 ## Build from source
 
-Calender uses Capacitor, HTML, CSS and JavaScript. The Android project includes a GitHub Actions workflow under `.github/workflows/` to build and sign the APK.
+Calender is built with HTML, CSS and JavaScript and packaged for Android using Capacitor.
 
+### Requirements
+
+- Node.js and npm
+- Android Studio
+- Android SDK
+- Java and Android build tools compatible with the project
+
+### Setup
+
+```bash
+git clone https://github.com/Ghosttxo/Calender.git
+cd Calender
+npm install
+npx cap sync android
+```
+
+Open the Android project in Android Studio, allow Gradle to sync, and build the app.
 
 ## Known limitations
 
 - Lunar and moon-sighting festival dates are approximate and may differ from locally announced dates.
 - Holiday coverage is limited to the years included in the app's date data.
-- Notification delivery can be delayed or restricted by Android and device battery-management policies.
+- Notification delivery can be affected by Android and device battery-management policies.
 - The project has not been independently security-audited or tested on every Android device.
 
 ## Feedback and contributions
 
-Bug reports and feature suggestions are welcome through [GitHub Issues](https://github.com/Ghosttxo/Calender/issues).
+Bug reports and feature suggestions are welcome in [GitHub Issues](https://github.com/Ghosttxo/Calender/issues).
 
-When reporting a bug, include your Android version, device model, app version or release tag, reproduction steps, and expected versus actual behaviour. Do not post personal data, passwords, signing keys, tokens or other secrets in public issues.
-
-
+When reporting a bug, include your Android version, device model, app version or release tag, steps to reproduce, and expected versus actual behavior. Never post personal information, passwords, signing keys, tokens or other secrets in public issues.
