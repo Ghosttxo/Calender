@@ -66,8 +66,10 @@ jobs:
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="splash_bg">#141414</color></resources>\n' > "$R/values-night/splash_bg.xml"
           sed -i 's#<item name="android:background">@drawable/splash</item>#<item name="android:background">@drawable/splash</item><item name="windowSplashScreenBackground">@color/splash_bg</item>#' "$R/values/styles.xml"
 
-      - name: Fullscreen
-        run: cp MainActivity.java android/app/src/main/java/com/calender/app/MainActivity.java
+      - name: Native Android classes
+        run: |
+          cp MainActivity.java android/app/src/main/java/com/calender/app/MainActivity.java
+          cp DateIconReceiver.java android/app/src/main/java/com/calender/app/DateIconReceiver.java
 
       - run: npx cap sync android
 
