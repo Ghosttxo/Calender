@@ -49,17 +49,22 @@ Plan your days, keep track of reminders, and make the calendar feel like yours.
 - Haptic feedback on supported devices.
 - Horizontal month transitions and customized launch-screen styling.
 
-<img width="1260" height="2750" alt="Screenshot_20261222_160031" src="https://github.com/user-attachments/assets/e99a8f89-d0c1-48c4-a8e6-1807b82723e7" />
+## Screenshots
 
-<img width="1260" height="2750" alt="Screenshot_20261222_160038" src="https://github.com/user-attachments/assets/731656b1-6f1d-46b9-a720-fc2d61a961b8" />
+<div align="center">
 
+<table>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/e99a8f89-d0c1-48c4-a8e6-1807b82723e7" width="230" alt="Calender app screenshot 1" /></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/731656b1-6f1d-46b9-a720-fc2d61a961b8" width="230" alt="Calender app screenshot 2" /></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/88088d87-5acc-436b-bd20-2573b7e53d8b" width="230" alt="Calender app screenshot 3" /></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/95fa559c-0dd4-4cb9-88fc-5e831b0eee2f" width="230" alt="Calender app screenshot 4" /></td>
+  </tr>
+</table>
 
-<img width="1260" height="2750" alt="Screenshot_20261222_160053" src="https://github.com/user-attachments/assets/88088d87-5acc-436b-bd20-2573b7e53d8b" />
-
-
-<img width="1260" height="2750" alt="Screenshot_20261222_160102" src="https://github.com/user-attachments/assets/95fa559c-0dd4-4cb9-88fc-5e831b0eee2f" />
-
-
+</div>
 
 ## Download and install
 
@@ -79,7 +84,6 @@ Read the [privacy policy source](www/privacy.html). Before a public release, pub
 ## Build from source
 
 Calender is built with HTML, CSS and JavaScript and packaged for Android using Capacitor.
-t
 
 ### Setup
 
@@ -91,7 +95,6 @@ npx cap sync android
 ```
 
 Open the Android project in Android Studio, allow Gradle to sync, and build the app.
-
 
 ## Feedback and contributions
 
