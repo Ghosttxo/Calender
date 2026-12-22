@@ -1,63 +1,83 @@
+<!--
+  Calender README
+  Screenshot asset: screenshots/calendar-month.webp
+-->
+
+<div align="center">
+
 # Calender
 
-A lightweight, customizable Android calendar and reminder app built with **Capacitor**, HTML, CSS and JavaScript.
+**A clean, customizable calendar and reminder app for Android.**
 
-Calender combines calendar views, holiday and festival annotations, local reminders, and a choice of classic or Liquid Glass styling.
+Calendar views, local reminders, festival annotations, and a choice of classic or Liquid Glass styling.
 
-> **Distribution:** Calender is shared through GitHub. It is not currently distributed through Google Play. Download APKs only from the project's [GitHub Releases](https://github.com/Ghosttxo/Calender/releases) page.
+[Download APKs](https://github.com/Ghosttxo/Calender/releases) · [Report an issue](https://github.com/Ghosttxo/Calender/issues) · [Source code](https://github.com/Ghosttxo/Calender)
 
-## Features
+</div>
 
-### Calendar
-- Calendar views and year/agenda navigation.
-- Holiday and festival annotations.
-- Fixed-date observances and calculated Easter-related dates.
-- Festival dates are provided for a limited range of years; lunar and moon-sighting dates are approximate and can vary by region.
-- Customizable week-start preference.
+---
 
-### Reminders and notifications
-- Create, edit and delete reminders.
-- Set reminder dates and times, with repeat options supported by the app.
-- Android local notifications after permission is granted.
-- Notification actions for **Snooze 10 min** and **Done**.
-- Reminder data is stored locally on the device.
+## Preview
 
-Notification delivery depends on Android permission, device settings, battery optimization and manufacturer-specific background restrictions. Do not rely on Calender as the only alert for critical events.
+<div align="center">
+  <img src="screenshots/calendar-month.webp" alt="Calender showing the December 2026 month view in dark theme" width="300">
+  <br>
+  <sub>Month view · Dark theme</sub>
+</div>
 
-### Appearance and personalization
-- Light, dark and system themes.
+## What’s inside
+
+| Calendar | Reminders | Personalization |
+| --- | --- | --- |
+| Month, year, week, day and agenda navigation | Create, edit and delete reminders | Light, dark and system themes |
+| Holiday and festival annotations | Repeat options | Custom accent colors |
+| Customizable week start | Android local notifications | Optional Liquid Glass appearance |
+| Horizontal month transitions | Snooze and Done notification actions | Haptic feedback on supported devices |
+
+### Calendar at a glance
+- Navigate between calendar views and dates.
+- See holiday and festival annotations.
+- Choose which day the week starts on.
+- Fixed-date observances and calculated Easter-related dates are included.
+- Festival coverage is limited to the years included in the app. Lunar and moon-sighting dates are approximate and may vary by region.
+
+### Reminders that stay on your device
+- Create, edit and delete reminders with dates and times.
+- Choose from the repeat options supported by the app.
+- Receive Android local notifications after granting permission.
+- Use **Snooze 10 min** or **Done** from supported notification actions.
+- Reminder data is stored locally by the app.
+
+> **Notification note:** Android permissions, battery optimization and manufacturer-specific background restrictions can delay or prevent notifications. Do not rely on Calender as the only alert for critical events.
+
+### Make it yours
+- Light, dark and system appearance.
 - Custom accent colors.
-- Optional Liquid Glass appearance.
+- Optional Liquid Glass styling.
 - Haptic feedback on supported devices.
-- Animated horizontal month transitions.
-- App launch screen styling.
+- Animated horizontal month transitions and customized launch-screen styling.
 
-### Support
-- Optional Support entry in Settings.
-- Copy the project's UPI ID or continue to a compatible UPI app.
-- Supporting development is optional. The app does not preselect a payment amount.
+## Download
+
+1. Open the [GitHub Releases](https://github.com/Ghosttxo/Calender/releases) page.
+2. Download the APK attached to a release.
+3. Install it on your Android device. Android may ask you to allow installation from the app used to download the APK.
+4. Open Calender and grant notification permission if you want reminder alerts.
+
+**Calender is not currently distributed through Google Play.** Install APKs only from releases published by this project.
 
 ## Privacy
 
-The app is designed to work without an account. Calendar preferences and reminders are stored locally by the app, and notifications are scheduled on the device. The current project does not include an app-operated account backend, analytics SDK or advertising SDK.
+Calender is designed to work without an account. Calendar preferences and reminders are stored locally, and notifications are scheduled on the device. The current project does not include an app-operated account backend, analytics SDK or advertising SDK.
 
-See [www/privacy.html](www/privacy.html). Before announcing a release, publish the privacy policy at a stable public URL and review it against the exact APK being distributed. Update it if data practices or dependencies change.
-
-## Download and install
-
-1. Visit [GitHub Releases](https://github.com/Ghosttxo/Calender/releases).
-2. Download the APK attached to a release.
-3. Install it on Android. Android may ask you to allow installation from the app used to download the APK.
-4. Open Calender and grant notification permission if you want reminder alerts.
-
-Only install APKs published by the project maintainer. Android can show an external-install warning for APKs downloaded outside Google Play.
+Read the [privacy policy source](www/privacy.html). Before a public release, the policy should be published at a stable public URL and checked against the exact APK being distributed. Update it if the app's data practices or dependencies change.
 
 ## Build from source
 
-The repository contains a GitHub Actions workflow under `.github/workflows/`. The workflow builds and signs the Android APK.
+Calender uses Capacitor, HTML, CSS and JavaScript. The Android project includes a GitHub Actions workflow under `.github/workflows/` to build and sign the APK.
 
 Before running a signed build, the maintainer must:
-1. Resolve the signing-key exposure described below.
+1. Resolve the signing-key exposure described in the security notice below.
 2. Create or select a safe release signing key, taking existing installed APKs into account.
 3. Configure these GitHub Actions repository secrets:
    - `ANDROID_KEYSTORE_BASE64`: base64-encoded release keystore.
@@ -72,23 +92,11 @@ Never commit signing files or paste secret values into issues, chat, source file
 **The repository's previous history included `calender.jks` and a hardcoded signing password. Treat that signing material as compromised.** Removing the keystore from the latest tree does not remove it from Git history.
 
 - Do not reuse the exposed key for new public releases.
-- If APKs signed with the exposed key have already been distributed, do not simply replace it: Android may reject updates signed by a different certificate. Work out the signing transition before publishing.
-- Remove the keystore and password from all Git history, then rotate/revoke any related credentials where applicable.
+- If APKs signed with the exposed key have already been distributed, plan the signing transition before publishing. Android may reject updates signed by a different certificate.
+- Remove the keystore and password from all Git history, then rotate or revoke related credentials where applicable.
 - Keep signing material in GitHub Actions secrets only.
 - Review workflow logs and artifacts to ensure no secret is printed or uploaded.
 - Never commit a keystore, password, access token, private key or local environment file.
-
-## Release checklist
-
-- [ ] Confirm the signing-key plan and clean the full Git history of exposed signing material.
-- [ ] Build from a clean checkout using GitHub Actions.
-- [ ] Install and test the exact release APK on real devices.
-- [ ] Test notification permission grant and denial, reminder delivery with the screen locked, reboot restoration, Snooze and Done actions, and battery-saver behaviour.
-- [ ] Test calendar navigation, recurring reminders, themes, Liquid Glass, settings and UPI support.
-- [ ] Verify app ID, version name/code, signing certificate and APK checksum.
-- [ ] Publish release notes and attach only the tested APK.
-- [ ] Publish the privacy policy at a stable public URL.
-- [ ] Provide an issue-reporting channel and respond to security reports privately.
 
 ## Known limitations
 
@@ -101,7 +109,7 @@ Never commit signing files or paste secret values into issues, chat, source file
 
 Bug reports and feature suggestions are welcome through [GitHub Issues](https://github.com/Ghosttxo/Calender/issues).
 
-Please include your Android version, device model, app version/release tag, reproduction steps, and expected versus actual behaviour. Do not post personal data, passwords, signing keys, tokens or other secrets in public issues.
+When reporting a bug, include your Android version, device model, app version or release tag, reproduction steps, and expected versus actual behaviour. Do not post personal data, passwords, signing keys, tokens or other secrets in public issues.
 
 ## License
 
