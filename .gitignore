@@ -1,0 +1,18 @@
+# Dependencies and generated Android project
+node_modules/
+android/
+.gradle/
+**/.gradle/
+local.properties
+
+# Signing material and secrets
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
