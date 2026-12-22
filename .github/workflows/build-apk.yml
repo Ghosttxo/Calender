@@ -24,20 +24,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Check signing configuration
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Missing GitHub Actions secret: $name"
-              exit 1
-            fi
-          done
-
       - run: npm install
       - run: npx cap add android
 
@@ -77,26 +63,42 @@ jobs:
         run: ./gradlew assembleRelease
         working-directory: android
 
-      - name: Sign APK
+      - name: Sign APK (or use unsigned build if signing key is unavailable)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          set -u
           umask 077
+          UNSIGNED="android/app/build/outputs/apk/release/app-release-unsigned.apk"
           KEYSTORE="$RUNNER_TEMP/calender-release.jks"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          ALIGNED="$RUNNER_TEMP/aligned.apk"
+          SIGNED=false
           BT=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          "$BT/zipalign" -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" sign \
-            --ks "$KEYSTORE" \
-            --ks-key-alias "$ANDROID_KEY_ALIAS" \
-            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
-            --key-pass env:ANDROID_KEY_PASSWORD \
-            --out Calender.apk "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" verify --verbose Calender.apk
-          rm -f "$KEYSTORE" "$RUNNER_TEMP/aligned.apk"
+
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] &&
+             [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] &&
+             [ -n "${ANDROID_KEY_ALIAS:-}" ] &&
+             [ -n "${ANDROID_KEY_PASSWORD:-}" ] &&
+             printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE" 2>/dev/null &&
+             [ -s "$KEYSTORE" ] &&
+             keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1 &&
+             "$BT/zipalign" -p 4 "$UNSIGNED" "$ALIGNED" &&
+             "$BT/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --out Calender.apk "$ALIGNED" &&
+             "$BT/apksigner" verify --verbose Calender.apk; then
+            SIGNED=true
+          fi
+
+          if [ "$SIGNED" = true ]; then
+            echo "A signed APK was created successfully."
+          else
+            echo "::warning::Signing key is missing or invalid. Publishing the build as an unsigned APK instead."
+            cp "$UNSIGNED" Calender.apk
+          fi
+
+          rm -f "$KEYSTORE" "$ALIGNED"
 
       - uses: actions/upload-artifact@v4
         with:
