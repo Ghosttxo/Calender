@@ -3,6 +3,8 @@ package com.calender.app;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.net.Uri;
 import android.provider.Settings;
 import android.content.res.Configuration;
@@ -64,6 +66,32 @@ public class MainActivity extends BridgeActivity {
           Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
           intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
           startActivity(intent);
+        });
+      }
+
+
+      @JavascriptInterface
+      public void openSupportUpi() {
+        runOnUiThread(() -> {
+          Uri uri = Uri.parse("upi://pay?pa=nishanth7nishanth%40okicici&cu=INR&tn=Support%20Calender%20app");
+          Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+          try {
+            startActivity(Intent.createChooser(intent, "Support with UPI"));
+          } catch (Exception e) {
+            android.widget.Toast.makeText(MainActivity.this, "No UPI app found. Copy the UPI ID instead.", android.widget.Toast.LENGTH_LONG).show();
+          }
+        });
+      }
+
+      @JavascriptInterface
+      public void copyText(String value) {
+        if (value == null) return;
+        runOnUiThread(() -> {
+          ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+          if (clipboard != null) {
+            clipboard.setPrimaryClip(ClipData.newPlainText("UPI ID", value));
+            android.widget.Toast.makeText(MainActivity.this, "UPI ID copied", android.widget.Toast.LENGTH_SHORT).show();
+          }
         });
       }
 

@@ -133,6 +133,21 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-beha
 :root[data-glass="on"] #fab{background:color-mix(in srgb,var(--red) 78%,transparent)!important;color:#fff}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){:root[data-glass="on"] nav,:root[data-glass="on"] #seg,:root[data-glass="on"] .pill,:root[data-glass="on"] .rb,:root[data-glass="on"] .it,:root[data-glass="on"] .sg{background:var(--pill)!important}}
 
+
+/* Support dialog */
+.support-overlay{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.support-overlay.on{display:flex}
+.support-dialog{width:min(100%,360px);border-radius:26px;padding:22px;background:var(--bg);color:var(--fg);box-shadow:0 18px 60px rgba(0,0,0,.28);border:1px solid var(--line)}
+.support-dialog h3{font-size:22px;margin:0 0 7px}
+.support-dialog p{font-size:14px;color:var(--mut);line-height:1.45;margin:0 0 18px}
+.support-upi{border:1px solid var(--line);background:var(--pill);border-radius:16px;padding:14px;margin:0 0 12px}
+.support-upi b{display:block;font-size:14px;margin-bottom:5px}
+.support-upi span{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.support-actions{display:flex;gap:9px;margin-top:16px}
+.support-actions button{flex:1;border:0;border-radius:14px;padding:13px 10px;font-weight:700;font-size:14px;background:var(--pill);color:var(--fg)}
+.support-actions .primary{background:var(--red);color:#fff}
+.support-close{display:block;margin:14px auto 0;border:0;background:none;color:var(--mut);padding:7px 14px}
+
 </style>
 </head>
 <body>
@@ -143,6 +158,20 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-beha
 <div id="main"></div>
 <nav><i class="gl"></i><button id="n1" class="on"><span>📅</span>Calendar</button><button id="n2"><span>✔</span>Reminders</button><button id="n3"><span>⚙</span>Settings</button></nav><canvas id="fx"></canvas>
 <button id="fab" aria-label="Add reminder">+</button>
+
+<div id="supportModal" class="support-overlay" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+  <div class="support-dialog">
+    <h3 id="supportTitle">Support Calender</h3>
+    <p>If Calender is useful to you, you can support its continued development. Support is completely optional.</p>
+    <div class="support-upi"><b>UPI</b><span id="supportUpiText">nishanth7nishanth@okicici</span></div>
+    <div class="support-actions">
+      <button type="button" id="copySupportUpi">Copy UPI ID</button>
+      <button type="button" class="primary" id="paySupportUpi">Pay with UPI</button>
+    </div>
+    <button type="button" class="support-close" id="closeSupport">Close</button>
+  </div>
+</div>
+
 <div id="sh"><form id="f"><h3 id="sheetTitle">New reminder</h3>
 <label>Title</label><input id="ft" required maxlength="80" placeholder="e.g. Call mom">
 <div class="row"><div><label>Date</label><input id="fd" type="date" required></div><div><label>Time</label><input id="fm" type="time" required></div></div>
@@ -237,7 +266,7 @@ async function settings(){$("#title").innerHTML="Sett<span>ings</span>";const ro
 let np=LN?"prompt":"Notification" in window?Notification.permission:"unsupported";if(LN){try{const perm=await LN.checkPermissions();np=perm.display==="granted"?"granted":perm.display==="denied"?"denied":"prompt"}catch(e){np="prompt"}}
 $("#main").innerHTML=`<div class="sg"><div class="sl">Appearance</div><div class="st"><div>Theme</div><div class="sc">${["light","dark","system"].map(t=>`<button data-th="${t}" class="${S.theme==t?"on":""}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></div><div class="st col"><div>Accent colour</div><div class="sw">${ACC.map(c=>`<i data-a="${c}" class="${S.acc==c?"on":""}" style="background:${c}"></i>`).join("")}<input type="color" id="ac" value="${S.acc}" aria-label="Custom colour"></div></div></div>`+
 `<div class="sg"><div class="sl">Calendar</div>${row("Liquid Glass","Translucent, blurred glass surfaces throughout the app",tg("glass"))}${row("Week starts on Monday","Changes all views",tg("ws"))}${row("Holiday names","Show under dates in Month view",tg("lab"))}${row("Festival animations","Snow, fireworks and more when you tap a festival",tg("fx"))}</div>`+
-`<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked. Check Android app settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np!="granted"&&np!="unsupported"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2030 · lunar dates approximate","")}</div>`;
+`<div class="sg"><div class="sl">Reminders</div>${row("Notifications",np=="granted"?"Allowed":np=="denied"?"Blocked. Check Android app settings":np=="unsupported"?"Not supported here":"Get alerts when a reminder is due",np!="granted"&&np!="unsupported"?'<button class="mini" id="np">Allow</button>':"")}${row("Clear all reminders",R.length+" saved",'<button class="mini" id="cl">Clear</button>')}</div><div class="sg"><div class="sl">Support</div>${row("Support Calender","Help support ongoing development",'<button class="mini" id="support">Support</button>')}</div><div class="sg"><div class="sl">About</div>${row("Calender","Holidays covered: 2026–2030 · lunar dates approximate","")}${row("Privacy policy","How this app handles your data",'<button class="mini" id="privacy">View</button>')}</div>`;
 $("#ac").oninput=e=>{S.acc=e.target.value;apply();sv();document.querySelectorAll(".sw i").forEach(i=>i.classList.remove("on"))}}
 async function requestNotificationPermission(){
  try{
@@ -259,11 +288,31 @@ async function requestNotificationPermission(){
   }else toast("Notifications","This device does not support notifications.");
  }catch(err){console.warn("Notification permission request failed",err);toast("Notifications","Open Android Settings to allow notifications.");}
 }
+
+const SUPPORT_UPI="nishanth7nishanth@okicici";
+function openSupport(){$("#supportModal").classList.add("on")}
+function closeSupport(){$("#supportModal").classList.remove("on")}
+$("#closeSupport").onclick=closeSupport;
+$("#supportModal").onclick=e=>{if(e.target.id==="supportModal")closeSupport()};
+$("#copySupportUpi").onclick=async()=>{
+ try{
+  if(window.AppInsets&&typeof AppInsets.copyText==="function")AppInsets.copyText(SUPPORT_UPI);
+  else if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(SUPPORT_UPI);
+  else {const x=document.createElement("textarea");x.value=SUPPORT_UPI;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()}
+  toast("UPI ID copied","You can paste it into your UPI app.");
+ }catch(e){toast("Copy unavailable",SUPPORT_UPI)}
+};
+$("#paySupportUpi").onclick=()=>{
+ const uri="upi://pay?pa="+encodeURIComponent(SUPPORT_UPI)+"&cu=INR&tn="+encodeURIComponent("Support Calender app");
+ try{if(window.AppInsets&&typeof AppInsets.openSupportUpi==="function")AppInsets.openSupportUpi();else window.location.href=uri}
+ catch(e){toast("UPI unavailable","Copy the UPI ID and use your preferred UPI app.")}
+};
+
 function setClick(e){const t=e.target;let x;
 if(x=t.closest("[data-t]")){const k=x.dataset.t;S[k]=S[k]?0:1;x.classList.toggle("on");apply()}
 else if(x=t.closest("[data-th]")){S.theme=x.dataset.th;document.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("on",b==x));apply()}
 else if(x=t.closest("[data-a]")){S.acc=x.dataset.a;$("#ac").value=S.acc;document.querySelectorAll("[data-a]").forEach(b=>b.classList.toggle("on",b==x));apply()}
-else if(t.closest("#np")){requestNotificationPermission()}
+else if(t.closest("#support")){openSupport()}else if(t.closest("#privacy")){window.location.href="privacy.html"}else if(t.closest("#np")){requestNotificationPermission()}
 else if(t.id=="cl"){if(t.dataset.s){R=[];SNOOZES=[];saveSnoozes();save();settings()}else{t.dataset.s=1;t.textContent="Tap to confirm";setTimeout(()=>{t.dataset.s="";t.textContent="Clear"},3000)}}
 sv()}
 // festival effects
