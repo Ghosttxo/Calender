@@ -27,7 +27,6 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
-    DateIconReceiver.refreshAndSchedule(this);
     Window win = getWindow();
     boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     int bg = night ? 0xFF141414 : 0xFFFBFAF8;
