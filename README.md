@@ -49,13 +49,8 @@ Plan your days, keep track of reminders, and make the calendar feel like yours.
 - Haptic feedback on supported devices.
 - Horizontal month transitions and customized launch-screen styling.
 
----
+<img width="1260" height="2750" alt="Screenshot_20261222_160031" src="https://github.com/user-attachments/assets/e99a8f89-d0c1-48c4-a8e6-1807b82723e7" />
 
-## Screenshots
-
-Screenshots will be added here once the latest app captures are available.
-
----
 
 ## Download and install
 
@@ -75,13 +70,7 @@ Read the [privacy policy source](www/privacy.html). Before a public release, pub
 ## Build from source
 
 Calender is built with HTML, CSS and JavaScript and packaged for Android using Capacitor.
-
-### Requirements
-
-- Node.js and npm
-- Android Studio
-- Android SDK
-- Java and Android build tools compatible with the project
+t
 
 ### Setup
 
@@ -94,12 +83,6 @@ npx cap sync android
 
 Open the Android project in Android Studio, allow Gradle to sync, and build the app.
 
-## Known limitations
-
-- Lunar and moon-sighting festival dates are approximate and may differ from locally announced dates.
-- Holiday coverage is limited to the years included in the app's date data.
-- Notification delivery can be affected by Android and device battery-management policies.
-- The project has not been independently security-audited or tested on every Android device.
 
 ## Feedback and contributions
 
