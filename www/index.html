@@ -89,15 +89,54 @@ nav button{width:74px}
 #fab{z-index:6}#fab.x{transform:rotate(135deg)}
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}input,select{-webkit-user-select:text;user-select:text;touch-action:manipulation}#sh form{overscroll-behavior:contain}
 
-/* Optional Liquid Glass system appearance */
+/* Optional Liquid Glass system appearance (Rajo-inspired upgrade) */
 :root[data-glass="on"]{
- --glass-fill:rgba(255,255,255,.48);
- --glass-edge:rgba(255,255,255,.72);
- --glass-shadow:0 10px 30px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(255,255,255,.24);
- --glass-blur:24px;
+ --glass-fill:rgba(255,255,255,.34);
+ --glass-fill-strong:rgba(255,255,255,.46);
+ --glass-edge:rgba(255,255,255,.78);
+ --glass-dispersion:rgba(120,210,255,.26),rgba(255,140,210,.22);
+ --glass-shadow:
+  0 14px 36px rgba(0,0,0,.14),
+  0 2px 8px rgba(0,0,0,.06),
+  inset 0 1.5px 1px rgba(255,255,255,.92),
+  inset 0 -1.5px 2px rgba(255,255,255,.28),
+  inset 1px 0 0 rgba(120,220,255,.28),
+  inset -1px 0 0 rgba(255,150,210,.24);
+ --glass-blur:22px;
+ --glass-sat:200%;
+ --glass-lens-bg:rgba(255,255,255,.44);
+ --glass-lens-edge:rgba(255,255,255,.85);
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"])[data-glass="on"]{--glass-fill:rgba(35,37,43,.58);--glass-edge:rgba(255,255,255,.19);--glass-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.06)}}
-:root[data-theme="dark"][data-glass="on"]{--glass-fill:rgba(35,37,43,.58);--glass-edge:rgba(255,255,255,.19);--glass-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.06)}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"])[data-glass="on"]{
+  --glass-fill:rgba(28,31,38,.44);
+  --glass-fill-strong:rgba(38,42,50,.56);
+  --glass-edge:rgba(255,255,255,.22);
+  --glass-shadow:
+   0 16px 40px rgba(0,0,0,.42),
+   0 2px 10px rgba(0,0,0,.22),
+   inset 0 1.2px 0.8px rgba(255,255,255,.28),
+   inset 0 -1.2px 1.5px rgba(255,255,255,.08),
+   inset 1px 0 0 rgba(110,210,255,.22),
+   inset -1px 0 0 rgba(255,130,210,.18);
+  --glass-lens-bg:rgba(255,255,255,.16);
+  --glass-lens-edge:rgba(255,255,255,.36);
+ }
+}
+:root[data-theme="dark"][data-glass="on"]{
+ --glass-fill:rgba(28,31,38,.44);
+ --glass-fill-strong:rgba(38,42,50,.56);
+ --glass-edge:rgba(255,255,255,.22);
+ --glass-shadow:
+  0 16px 40px rgba(0,0,0,.42),
+  0 2px 10px rgba(0,0,0,.22),
+  inset 0 1.2px 0.8px rgba(255,255,255,.28),
+  inset 0 -1.2px 1.5px rgba(255,255,255,.08),
+  inset 1px 0 0 rgba(110,210,255,.22),
+  inset -1px 0 0 rgba(255,130,210,.18);
+ --glass-lens-bg:rgba(255,255,255,.16);
+ --glass-lens-edge:rgba(255,255,255,.36);
+}
 :root[data-glass="on"] nav,
 :root[data-glass="on"] #seg,
 :root[data-glass="on"] .pill,
@@ -112,8 +151,10 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-beha
  background:var(--glass-fill)!important;
  border:1px solid var(--glass-edge);
  box-shadow:var(--glass-shadow);
- -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);
- backdrop-filter:blur(var(--glass-blur)) saturate(180%);
+ -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+ backdrop-filter:url(#rajo-glass-lens) blur(var(--glass-blur)) saturate(var(--glass-sat));
+ transition:transform .38s cubic-bezier(.22,1.35,.36,1),box-shadow .28s ease,background .28s ease;
+ will-change:transform;
 }
 :root[data-glass="on"] nav,
 :root[data-glass="on"] #seg,
@@ -123,15 +164,105 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}body{overscroll-beha
 :root[data-glass="on"] .it,
 :root[data-glass="on"] .sg,
 :root[data-glass="on"] .hc,
-:root[data-glass="on"] #sh form{isolation:isolate;overflow:hidden}
-:root[data-glass="on"] .it,:root[data-glass="on"] .sg,:root[data-glass="on"] .hc{position:relative}
+:root[data-glass="on"] #sh form{
+ isolation:isolate;
+ overflow:hidden;
+ position:relative;
+}
+/* Specular rim shine that tracks touch/tilt */
+:root[data-glass="on"] nav::before,
+:root[data-glass="on"] #seg::before,
+:root[data-glass="on"] .pill::before,
+:root[data-glass="on"] .rb::before,
+:root[data-glass="on"] #fab::before,
+:root[data-glass="on"] .hc::before,
+:root[data-glass="on"] #sh form::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:0;
+ background:radial-gradient(
+  160px circle at var(--gx,50%) var(--gy,12%),
+  rgba(255,255,255,.42),
+  rgba(255,255,255,.08) 42%,
+  transparent 72%
+ );
+ opacity:.85;
+ mix-blend-mode:soft-light;
+ transition:opacity .25s ease;
+}
+/* Subtle chromatic dispersion rim */
+:root[data-glass="on"] nav::after,
+:root[data-glass="on"] #seg::after,
+:root[data-glass="on"] #fab::after,
+:root[data-glass="on"] #sh form::after{
+ content:"";
+ position:absolute;
+ inset:-1px;
+ border-radius:inherit;
+ pointer-events:none;
+ z-index:0;
+ padding:1.25px;
+ background:linear-gradient(
+  135deg,
+  rgba(255,255,255,.65),
+  rgba(120,220,255,.28) 28%,
+  transparent 52%,
+  rgba(255,140,210,.26) 76%,
+  rgba(255,255,255,.45)
+ );
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ opacity:.85;
+}
 :root[data-glass="on"] nav{border-radius:34px;padding:6px}
 :root[data-glass="on"] #seg{border-radius:28px}
-:root[data-glass="on"] nav .gl,:root[data-glass="on"] #seg .gl{background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.42);box-shadow:0 2px 12px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root[data-glass="on"] nav .gl,
+:root[data-glass="on"] #seg .gl{
+ background:var(--glass-lens-bg);
+ border:1px solid var(--glass-lens-edge);
+ box-shadow:
+  0 6px 18px rgba(0,0,0,.14),
+  inset 0 1.5px 1px rgba(255,255,255,.72),
+  inset 0 -1px 0 rgba(255,255,255,.22);
+ -webkit-backdrop-filter:blur(14px) saturate(210%);
+ backdrop-filter:blur(14px) saturate(210%);
+ transition:transform .42s cubic-bezier(.2,1.42,.32,1),width .32s cubic-bezier(.22,1.25,.36,1),box-shadow .2s ease;
+}
 :root[data-glass="on"] nav button.on{color:var(--red)}
 :root[data-glass="on"] .tg{border:1px solid rgba(255,255,255,.32)}
-:root[data-glass="on"] #fab{background:color-mix(in srgb,var(--red) 78%,transparent)!important;color:#fff}
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){:root[data-glass="on"] nav,:root[data-glass="on"] #seg,:root[data-glass="on"] .pill,:root[data-glass="on"] .rb,:root[data-glass="on"] .it,:root[data-glass="on"] .sg{background:var(--pill)!important}}
+:root[data-glass="on"] #fab{
+ background:color-mix(in srgb,var(--red) 78%,transparent)!important;
+ color:#fff;
+}
+:root[data-glass="on"] .rajo-press{
+ transform:scale(1.045) translateY(-1px)!important;
+}
+:root[data-glass="on"] nav.rajo-press,
+:root[data-glass="on"] #seg.rajo-press{
+ transform:scale(1.022)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ :root[data-glass="on"] nav,
+ :root[data-glass="on"] #seg,
+ :root[data-glass="on"] .pill,
+ :root[data-glass="on"] .rb,
+ :root[data-glass="on"] #fab,
+ :root[data-glass="on"] nav .gl,
+ :root[data-glass="on"] #seg .gl{transition:none!important}
+ :root[data-glass="on"] .rajo-press{transform:none!important}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ :root[data-glass="on"] nav,
+ :root[data-glass="on"] #seg,
+ :root[data-glass="on"] .pill,
+ :root[data-glass="on"] .rb,
+ :root[data-glass="on"] .it,
+ :root[data-glass="on"] .sg{background:var(--pill)!important}
+}
 
 
 /* Support dialog */
@@ -345,6 +476,57 @@ $("#tx").onclick=()=>$("#toast").classList.remove("on");
 function check(){const n=new Date(),k=K(n),t=p2(n.getHours())+":"+p2(n.getMinutes());let ch=0;R.forEach(r=>{if(occ(r,k)&&r.time<=t&&r.fired!==k){r.fired=k;ch=1;toast(r.title,tm12(r.time));beep();try{if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!LN&&"Notification" in window&&Notification.permission=="granted")new Notification("Calender",{body:r.title+" · "+tm12(r.time)})}catch(e){}}});if(ch){save();render()}}
 setInterval(check,15000);check();apply();sched();setTimeout(bars,300);setTimeout(bars,1200);
 render();
+</script>
+
+<!-- Rajo-inspired Liquid Glass SVG refraction filter -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+ <defs>
+  <filter id="rajo-glass-lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="noise"/>
+   <feGaussianBlur in="noise" stdDeviation="2.5" result="smooth"/>
+   <feDisplacementMap in="SourceGraphic" in2="smooth" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+</svg>
+<script>
+(()=>{
+ const sel='nav,#seg,.pill,.rb,#fab,.hc,#sh form';
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const isGlass=()=>document.documentElement.getAttribute('data-glass')==='on';
+ const setShine=(el,clientX,clientY)=>{
+  if(!el||!isGlass())return;
+  const r=el.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  const x=((clientX-r.left)/r.width)*100;
+  const y=((clientY-r.top)/r.height)*100;
+  el.style.setProperty('--gx',Math.max(0,Math.min(100,x)).toFixed(1)+'%');
+  el.style.setProperty('--gy',Math.max(0,Math.min(100,y)).toFixed(1)+'%');
+ };
+ document.addEventListener('pointerdown',e=>{
+  if(!isGlass()||reduce)return;
+  const el=e.target.closest(sel);
+  if(!el)return;
+  setShine(el,e.clientX,e.clientY);
+  el.classList.add('rajo-press');
+ },{passive:true});
+ document.addEventListener('pointermove',e=>{
+  if(!isGlass())return;
+  const el=e.target.closest(sel);
+  if(el)setShine(el,e.clientX,e.clientY);
+ },{passive:true});
+ const release=()=>document.querySelectorAll('.rajo-press').forEach(el=>el.classList.remove('rajo-press'));
+ document.addEventListener('pointerup',release,{passive:true});
+ document.addEventListener('pointercancel',release,{passive:true});
+ if(!reduce&&window.DeviceOrientationEvent){
+  window.addEventListener('deviceorientation',e=>{
+   if(!isGlass()||e.gamma==null||e.beta==null)return;
+   const gx=Math.max(5,Math.min(95,50+e.gamma*1.1)).toFixed(1)+'%';
+   const gy=Math.max(5,Math.min(95,25+(e.beta-30)*0.8)).toFixed(1)+'%';
+   document.documentElement.style.setProperty('--gx',gx);
+   document.documentElement.style.setProperty('--gy',gy);
+  },{passive:true});
+ }
+})();
 </script>
 </body>
 </html>
